@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Application Details - TraineeGo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+      }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#ff6a00",
+              "background-light": "#F9FAFB",
+              "background-dark": "#1A202C",
+              "card-light": "#ffffff",
+              "card-dark": "#23170f",
+              "text-primary-light": "#1A202C",
+              "text-primary-dark": "#f8f7f5",
+              "text-secondary-light": "#6B7280",
+              "text-secondary-dark": "#A0AEC0",
+              "border-light": "#E5E7EB",
+              "border-dark": "#4A5568",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"],
+              "heading": ["Poppins", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+            boxShadow: {
+              'soft': '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)',
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-screen w-72 flex-shrink-0 bg-card-light dark:bg-card-dark border-r border-border-light dark:border-border-dark">
+<div class="flex h-full flex-col p-6">
+<!-- Logo -->
+<div class="flex items-center gap-3 mb-8">
+<div class="size-10 rounded-full bg-primary flex items-center justify-center text-white font-bold text-lg">T</div>
+<div class="flex flex-col">
+<h1 class="text-text-primary-light dark:text-text-primary-dark text-lg font-bold font-heading leading-tight">TraineeGo</h1>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs font-normal leading-tight">Student Portal</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="Student Dashboard.html">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<p class="text-sm font-medium">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-[#FFF4ED] text-primary" href="My Applications Page.html">
+<span class="material-symbols-outlined text-xl">description</span>
+<p class="text-sm font-semibold">My Applications</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="Browes Internships.html">
+<span class="material-symbols-outlined text-xl">search</span>
+<p class="text-sm font-medium">Find Internships</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="Student Profile.html">
+<span class="material-symbols-outlined text-xl">person</span>
+<p class="text-sm font-medium">Profile</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<p class="text-sm font-medium">Settings</p>
+</a>
+</nav>
+<!-- Logout at Bottom -->
+<div class="pt-4 border-t border-border-light dark:border-border-dark">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="Student Login.html">
+<span class="material-symbols-outlined text-xl">logout</span>
+<p class="text-sm font-medium">Log Out</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-72 p-10 overflow-y-auto">
+<div class="w-full max-w-4xl mx-auto">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 mb-6">
+<a class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium hover:text-primary transition-colors" href="Student Dashboard.html">Dashboard</a>
+<span class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium">/</span>
+<a class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium hover:text-primary transition-colors" href="My Applications Page.html">My Applications</a>
+<span class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium">/</span>
+<span class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium">Frontend Developer Intern</span>
+</div>
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between items-start gap-4 mb-8">
+<div class="flex flex-col gap-2">
+<h1 class="text-text-primary-light dark:text-text-primary-dark text-3xl font-bold font-heading">Frontend Developer Intern at Google</h1>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-base font-normal">Applied on: Oct 10, 2023</p>
+</div>
+<span class="flex items-center justify-center rounded-full h-8 px-4 bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 text-sm font-bold">Accepted</span>
+</div>
+<!-- Main Card -->
+<div class="bg-card-light dark:bg-card-dark rounded-xl shadow-soft border border-border-light dark:border-border-dark p-8">
+<!-- Internship Overview Section -->
+<section class="pb-6 border-b border-border-light dark:border-border-dark">
+<h2 class="text-text-primary-light dark:text-text-primary-dark text-lg font-bold font-heading mb-4">Internship Overview</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="flex flex-col gap-1">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal">Company</p>
+<div class="flex items-center gap-2">
+<img alt="Google logo" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi6nRFHyMvsx9HK2p6poF88EQqTORzVxMV2Clsjkuf1uSa6ekWuF4PsIrNCmkHF0DM3SOIs2_sGT2lOxkIh6OhG_FFgRH62hgcQKn3Rlg9dGsDZLcA_8-KjljLquzJkhYFRYTeOkT9-iXGUDtA7vBqV508IKfmW2CAXR20Ov6mQmqct9Wj6US0U4PHgV1WudC8PbbeOAgjm2G-h6WwslXKirr2ttPk1D_kQrT-4-Jnfw77hkVZ0sOnNgFhytRRqOgcYqZ2LdhESlz8"/>
+<p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium">Google</p>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal">Location</p>
+<p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium">Mountain View, CA</p>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal">Internship Type</p>
+<p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium">Full-time</p>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal">Duration</p>
+<p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium">3 Months</p>
+</div>
+</div>
+</section>
+<!-- Application Status Section -->
+<section class="py-6 border-b border-border-light dark:border-border-dark">
+<h2 class="text-text-primary-light dark:text-text-primary-dark text-lg font-bold font-heading mb-4">Application Status</h2>
+<div class="flex items-center gap-4">
+<span class="flex items-center justify-center rounded-full h-8 px-4 bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 text-sm font-bold">Accepted</span>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm">You will be notified by email when the company updates your application.</p>
+</div>
+</section>
+<!-- Application Details Section -->
+<section class="py-6 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6 border-b border-border-light dark:border-border-dark">
+<h2 class="text-text-primary-light dark:text-text-primary-dark text-lg font-bold font-heading col-span-full mb-0">Application Details</h2>
+<div class="flex flex-col gap-1">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal">Date Applied</p>
+<p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium">October 10, 2023</p>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal">Application ID</p>
+<p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium">#APP-84620</p>
+</div>
+<div class="col-span-full flex flex-col gap-2">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal">Matching Skills</p>
+<div class="flex flex-wrap gap-2">
+<span class="rounded-full px-3 py-1 bg-primary/20 text-primary text-xs font-semibold">React</span>
+<span class="rounded-full px-3 py-1 bg-primary/20 text-primary text-xs font-semibold">JavaScript</span>
+<span class="rounded-full px-3 py-1 bg-primary/20 text-primary text-xs font-semibold">HTML5 &amp; CSS3</span>
+<span class="rounded-full px-3 py-1 bg-primary/20 text-primary text-xs font-semibold">UI/UX Design</span>
+<span class="rounded-full px-3 py-1 bg-primary/20 text-primary text-xs font-semibold">Git</span>
+</div>
+</div>
+<div class="col-span-full flex flex-col gap-2">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal">Notes from the company</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm italic">No notes from the company yet.</p>
+</div>
+</section>
+<!-- Cover Letter Section -->
+<section class="py-6 border-b border-border-light dark:border-border-dark">
+<h2 class="text-text-primary-light dark:text-text-primary-dark text-lg font-bold font-heading mb-4">Cover Letter</h2>
+<div class="prose prose-sm max-w-none text-text-secondary-light dark:text-text-secondary-dark leading-relaxed">
+<p>To the Hiring Manager at Google,</p>
+<p>I am writing to express my enthusiastic interest in the Frontend Developer Intern position, as advertised on TraineeGo. With a strong foundation in modern web technologies, including React and TypeScript, and a passion for creating intuitive user experiences, I am confident that I possess the skills and dedication necessary to contribute effectively to your team.</p>
+<p>My academic projects and personal portfolio demonstrate my ability to build responsive, performant, and accessible web applications. I am eager to apply my knowledge in a professional setting and learn from the experienced developers at Google. Thank you for considering my application. I look forward to the possibility of discussing my qualifications further.</p>
+<p>Sincerely,<br/>Jane Doe</p>
+</div>
+</section>
+<!-- CV / Resume Section -->
+<section class="pt-6">
+<h2 class="text-text-primary-light dark:text-text-primary-dark text-lg font-bold font-heading mb-4">CV / Resume</h2>
+<div class="flex items-center justify-between p-4 rounded-lg border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl">draft</span>
+<div class="flex flex-col">
+<p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium">jane_doe_resume.pdf</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs">2.4 MB</p>
+</div>
+</div>
+<button class="flex items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-base">download</span>
+<span class="truncate">Download CV</span>
+</button>
+</div>
+</section>
+</div>
+<!-- Footer Actions -->
+<div class="mt-8 flex items-center justify-between">
+<a class="flex items-center gap-2 text-text-secondary-light dark:text-text-secondary-dark hover:text-primary text-sm font-medium transition-colors" href="My Applications Page.html">
+<span class="material-symbols-outlined text-base">arrow_back</span>
+                        Back to My Applications
+                    </a>
+<button onclick="showWithdrawModal()" class="flex items-center justify-center rounded-lg h-10 px-4 border border-red-500 text-red-500 text-sm font-bold hover:bg-red-500/10 transition-colors">
+<span class="truncate">Withdraw Application</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+
+<!-- Withdraw Confirmation Modal -->
+<div id="withdrawModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+<div class="bg-card-light dark:bg-card-dark rounded-xl shadow-lg max-w-md w-full mx-4 overflow-hidden">
+<div class="p-6">
+<div class="flex items-start gap-4">
+<div class="size-12 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-2xl text-red-600 dark:text-red-400">warning</span>
+</div>
+<div class="flex-1">
+<h3 class="text-lg font-bold font-heading text-text-primary-light dark:text-text-primary-dark mb-2">Withdraw Application</h3>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm">Are you sure you want to withdraw this application? This action cannot be undone.</p>
+</div>
+</div>
+</div>
+<div class="border-t border-border-light dark:border-border-dark p-4 flex gap-3 justify-end">
+<button onclick="closeWithdrawModal()" class="flex items-center justify-center rounded-lg h-10 px-5 border border-border-light dark:border-border-dark text-text-primary-light dark:text-text-primary-dark text-sm font-medium hover:bg-background-light dark:hover:bg-background-dark transition-colors">
+Cancel
+</button>
+<button onclick="confirmWithdraw()" class="flex items-center justify-center rounded-lg h-10 px-5 bg-red-600 text-white text-sm font-bold hover:bg-red-700 transition-colors">
+Withdraw
+</button>
+</div>
+</div>
+</div>
+
+<!-- Success Toast -->
+<div id="successToast" class="fixed top-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg flex items-center gap-3 z-50 hidden">
+<span class="material-symbols-outlined">check_circle</span>
+<span class="text-sm font-medium">Your application has been withdrawn successfully.</span>
+</div>
+
+<script src="../public/js/api-config.js"></script>
+<script>
+// Student Application Details - View single application in detail
+let currentApplication = null;
+
+window.addEventListener('DOMContentLoaded', async () => {
+  // Check authentication
+  if (!requireAuth()) return;
+  if (!requireRole('student')) return;
+  
+  // Get application ID from localStorage or URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const applicationId = urlParams.get('id') || localStorage.getItem('selectedApplicationId');
+  
+  if (!applicationId) {
+    alert('No application selected. Redirecting...');
+    window.location.href = 'My Applications Page.html';
+    return;
+  }
+  
+  try {
+    await loadApplicationDetails(applicationId);
+  } catch (error) {
+    console.error('Failed to load application:', error);
+    alert('Failed to load application: ' + handleAPIError(error));
+    window.location.href = 'My Applications Page.html';
+  }
+});
+
+async function loadApplicationDetails(applicationId) {
+  const response = await api.getApplicationById(applicationId);
+  currentApplication = response.data || response;
+  
+  console.log('Application details loaded:', currentApplication);
+  
+  // Populate page with application data
+  populateApplicationData(currentApplication);
+  updateStatusDisplay(currentApplication.status);
+}
+
+function populateApplicationData(app) {
+  const internship = app.internship || {};
+  const company = internship.company || {};
+  
+  // Update page heading - use more specific selector to avoid selecting sidebar h1
+  const pageHeading = document.querySelector('main h1');
+  if (pageHeading) {
+    pageHeading.textContent = `${internship.title || 'Internship'} at ${company.company_name || 'Company'}`;
+  }
+  
+  const appliedDate = new Date(app.applied_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  const appliedOnText = document.querySelector('main .flex.flex-col.gap-2 p.text-base');
+  if (appliedOnText) {
+    appliedOnText.textContent = `Applied on: ${appliedDate}`;
+  }
+  
+  // Update breadcrumb
+  const breadcrumbSpan = document.querySelectorAll('.flex.flex-wrap.gap-2 span.text-text-primary-light');
+  if (breadcrumbSpan.length > 0) {
+    breadcrumbSpan[0].textContent = internship.title || 'Application';
+  }
+  
+  // Internship Overview
+  const overviewGrid = document.querySelector('.grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-4');
+  if (overviewGrid) {
+    overviewGrid.innerHTML = `
+      <div class="flex flex-col gap-1">
+        <p class="text-text-secondary-light text-sm font-normal">Company</p>
+        <p class="text-text-primary-light text-sm font-medium">${company.company_name || 'N/A'}</p>
+      </div>
+      <div class="flex flex-col gap-1">
+        <p class="text-text-secondary-light text-sm font-normal">Location</p>
+        <p class="text-text-primary-light text-sm font-medium">${internship.location || 'Not specified'}</p>
+      </div>
+      <div class="flex flex-col gap-1">
+        <p class="text-text-secondary-light text-sm font-normal">Type</p>
+        <p class="text-text-primary-light text-sm font-medium">${internship.internship_type || 'Full-time'}</p>
+      </div>
+      <div class="flex flex-col gap-1">
+        <p class="text-text-secondary-light text-sm font-normal">Duration</p>
+        <p class="text-text-primary-light text-sm font-medium">${internship.duration_months ? `${internship.duration_months} Months` : 'Not specified'}</p>
+      </div>
+    `;
+  }
+  
+  // Application Details
+  const detailsGrid = document.querySelector('.py-6.grid.grid-cols-1.md\\:grid-cols-2');
+  if (detailsGrid) {
+    const appDate = new Date(app.applied_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    detailsGrid.innerHTML = `
+      <h2 class="text-text-primary-light text-lg font-bold font-heading col-span-full mb-0">Application Details</h2>
+      <div class="flex flex-col gap-1">
+        <p class="text-text-secondary-light text-sm font-normal">Date Applied</p>
+        <p class="text-text-primary-light text-sm font-medium">${appDate}</p>
+      </div>
+      <div class="flex flex-col gap-1">
+        <p class="text-text-secondary-light text-sm font-normal">Application ID</p>
+        <p class="text-text-primary-light text-sm font-medium">#${app.id.substring(0, 8).toUpperCase()}</p>
+      </div>
+      <div class="col-span-full flex flex-col gap-2">
+        <p class="text-text-secondary-light text-sm font-normal">Status</p>
+        <p class="text-text-primary-light text-sm font-medium">${getStatusLabel(app.status)}</p>
+      </div>
+      ${app.rejection_reason ? `<div class="col-span-full flex flex-col gap-2">
+        <p class="text-text-secondary-light text-sm font-normal">Company Notes</p>
+        <p class="text-text-secondary-light text-sm italic">${app.rejection_reason}</p>
+      </div>` : ''}
+    `;
+  }
+  
+  // Cover Letter
+  const coverLetterDiv = document.querySelector('.prose');
+  if (coverLetterDiv && app.cover_letter) {
+    coverLetterDiv.innerHTML = `<p>${escapeHtml(app.cover_letter).replace(/\n/g, '<br>')}</p>`;
+  }
+  
+  // CV / Resume Section - Update with real data
+  const cvSection = document.querySelector('section.pt-6');
+  if (cvSection && app.resume_url) {
+    const fileName = app.resume_url.split('/').pop() || 'resume.pdf';
+    const fileSize = '2.4 MB'; // You can calculate this if needed
+    
+    cvSection.querySelector('.flex.items-center.justify-between').innerHTML = `
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary text-3xl">draft</span>
+        <div class="flex flex-col">
+          <p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium">${fileName}</p>
+          <p class="text-text-secondary-light dark:text-text-secondary-dark text-xs">${fileSize}</p>
+        </div>
+      </div>
+      <a href="${app.resume_url}" target="_blank" download class="flex items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold hover:opacity-90 transition-opacity">
+        <span class="material-symbols-outlined text-base">download</span>
+        <span class="truncate">Download CV</span>
+      </a>
+    `;
+  } else if (cvSection) {
+    cvSection.querySelector('.flex.items-center.justify-between').innerHTML = `
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary text-3xl">draft</span>
+        <div class="flex flex-col">
+          <p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium">No resume uploaded</p>
+          <p class="text-text-secondary-light dark:text-text-secondary-dark text-xs">Resume not available</p>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function updateStatusDisplay(status) {
+  const statusBadges = document.querySelectorAll('.rounded-full.h-8.px-4');
+  const statusMap = {
+    pending: { class: 'bg-yellow-100 text-yellow-700', text: 'Pending' },
+    under_review: { class: 'bg-blue-100 text-blue-700', text: 'Under Review' },
+    accepted: { class: 'bg-green-100 text-green-700', text: 'Accepted' },
+    rejected: { class: 'bg-red-100 text-red-700', text: 'Rejected' },
+    withdrawn: { class: 'bg-gray-100 text-gray-700', text: 'Withdrawn' },
+    auto_rejected: { class: 'bg-gray-100 text-gray-700', text: 'Auto-Rejected' }
+  };
+  
+  const info = statusMap[status] || statusMap.pending;
+  statusBadges.forEach(badge => {
+    badge.className = `flex items-center justify-center rounded-full h-8 px-4 ${info.class} text-sm font-bold`;
+    badge.textContent = info.text;
+  });
+  
+  // Hide withdraw button if not pending/under_review
+  if (status !== 'pending' && status !== 'under_review') {
+    const withdrawBtn = document.querySelector('button[onclick="showWithdrawModal()"]');
+    if (withdrawBtn) withdrawBtn.style.display = 'none';
+  }
+}
+
+function getStatusLabel(status) {
+  const labels = {
+    pending: 'Pending Review',
+    under_review: 'Under Review',
+    accepted: 'Accepted',
+    rejected: 'Rejected',
+    withdrawn: 'Withdrawn',
+    auto_rejected: 'Auto-Rejected'
+  };
+  return labels[status] || status;
+}
+
+async function confirmWithdraw() {
+  if (!currentApplication) return;
+  
+  closeWithdrawModal();
+  
+  try {
+    await api.withdrawApplication(currentApplication.id);
+    
+    // Show success toast
+    const toast = document.getElementById('successToast');
+    toast.classList.remove('hidden');
+    
+    // Redirect after 1.5 seconds
+    setTimeout(() => {
+      window.location.href = 'My Applications Page.html';
+    }, 1500);
+  } catch (error) {
+    console.error('Failed to withdraw application:', error);
+    alert('Failed to withdraw application: ' + handleAPIError(error));
+  }
+}
+
+function showWithdrawModal() {
+  document.getElementById('withdrawModal').classList.remove('hidden');
+}
+
+function closeWithdrawModal() {
+  document.getElementById('withdrawModal').classList.add('hidden');
+}
+
+function escapeHtml(text) {
+  if (!text) return '';
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// Logout handler
+document.querySelector('a[href="Student Login.html"]').addEventListener('click', async (e) => {
+  e.preventDefault();
+  try {
+    await api.logout();
+    window.location.href = 'Student Login.html';
+  } catch (error) {
+    localStorage.removeItem('token');
+    window.location.href = 'Student Login.html';
+  }
+});
+</script>
+</html>

@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Browse Internships - TraineeGo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+      }
+    </style>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#ff6a00",
+              "background-light": "#F9FAFB",
+              "background-dark": "#1A202C",
+              "card-light": "#ffffff",
+              "card-dark": "#23170f",
+              "text-primary-light": "#1A202C",
+              "text-primary-dark": "#f8f7f5",
+              "text-secondary-light": "#6B7280",
+              "text-secondary-dark": "#A0AEC0",
+              "border-light": "#E5E7EB",
+              "border-dark": "#4A5568",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"],
+              "heading": ["Poppins", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+            boxShadow: {
+              'soft': '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)',
+              'soft-md': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06)',
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-screen w-72 flex-shrink-0 bg-card-light dark:bg-card-dark border-r border-border-light dark:border-border-dark">
+<div class="flex h-full flex-col p-6">
+<!-- Logo -->
+<div class="flex items-center gap-3 mb-8">
+<div class="size-10 rounded-full bg-primary flex items-center justify-center text-white font-bold text-lg">T</div>
+<div class="flex flex-col">
+<h1 class="text-text-primary-light dark:text-text-primary-dark text-lg font-bold font-heading leading-tight">TraineeGo</h1>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs font-normal leading-tight">Student Portal</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="Student Dashboard.html">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<p class="text-sm font-medium">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="My Applications Page.html">
+<span class="material-symbols-outlined text-xl">description</span>
+<p class="text-sm font-medium">My Applications</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-[#FFF4ED] text-primary" href="Browes Internships.html">
+<span class="material-symbols-outlined text-xl">search</span>
+<p class="text-sm font-semibold">Find Internships</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="Student Profile.html">
+<span class="material-symbols-outlined text-xl">person</span>
+<p class="text-sm font-medium">Profile</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<p class="text-sm font-medium">Settings</p>
+</a>
+</nav>
+<!-- Logout at Bottom -->
+<div class="pt-4 border-t border-border-light dark:border-border-dark">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="Student Login.html">
+<span class="material-symbols-outlined text-xl">logout</span>
+<p class="text-sm font-medium">Log Out</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-72 p-10 overflow-y-auto">
+<div class="mx-auto max-w-7xl">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 mb-6">
+<a class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium hover:text-primary transition-colors" href="Student Dashboard.html">Home</a>
+<span class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium">/</span>
+<span class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium">Internships</span>
+</div>
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between items-start gap-4 mb-8">
+<div class="flex flex-col gap-2">
+<p class="font-heading text-text-primary-light dark:text-text-primary-dark text-[32px] font-bold leading-tight">Find Your Next Internship</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-base font-normal">Explore thousands of opportunities to kickstart your career.</p>
+</div>
+</div>
+<!-- Search and Filters Bar -->
+<div class="flex flex-col md:flex-row gap-4 mb-6">
+<div class="relative flex-grow">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-secondary-light dark:text-text-secondary-dark text-2xl">search</span>
+<input id="internship-search-input" class="w-full h-14 pl-12 pr-4 rounded-lg bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark focus:ring-2 focus:ring-primary focus:border-primary transition-shadow text-base text-text-primary-light dark:text-text-primary-dark placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark" placeholder="Search by title, company, or keyword..." type="text"/>
+</div>
+<button id="open-filters-btn" class="flex items-center justify-center gap-2 h-14 px-6 rounded-lg bg-primary text-white font-bold text-base hover:opacity-90 transition-opacity whitespace-nowrap">
+<span class="material-symbols-outlined text-2xl">filter_list</span>
+<span>Advanced Filters</span>
+</button>
+</div>
+
+<!-- Active Filters & Results Count -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+<div id="active-filters-container" class="flex gap-3 flex-wrap">
+<!-- Dynamic filter chips will be inserted here -->
+</div>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-base font-medium whitespace-nowrap">Showing <span id="internship-count" class="text-text-primary-light dark:text-text-primary-dark font-bold">0</span> internships</p>
+</div>
+
+<!-- Advanced Filters Modal -->
+<div id="filters-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+<div class="bg-card-light dark:bg-card-dark rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+<div class="sticky top-0 bg-card-light dark:bg-card-dark border-b border-border-light dark:border-border-dark p-6 z-10">
+<div class="flex items-center justify-between">
+<h2 class="text-2xl font-bold font-heading text-text-primary-light dark:text-text-primary-dark">Advanced Filters</h2>
+<button id="close-modal-btn" class="text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors">
+<span class="material-symbols-outlined text-3xl">close</span>
+</button>
+</div>
+</div>
+
+<div class="p-6 space-y-6">
+<!-- Location Filter -->
+<div>
+<label class="block text-sm font-medium text-text-primary-light dark:text-text-primary-dark mb-2">Location</label>
+<input 
+id="modal-location-input" 
+type="text" 
+placeholder="e.g., New York, San Francisco, London"
+class="w-full h-12 px-4 rounded-lg bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark focus:ring-2 focus:ring-primary focus:border-primary text-text-primary-light dark:text-text-primary-dark placeholder:text-text-secondary-light"
+/>
+</div>
+
+<!-- Internship Type -->
+<div>
+<label class="block text-sm font-medium text-text-primary-light dark:text-text-primary-dark mb-3">Work Type</label>
+<div class="grid grid-cols-3 gap-3">
+<button type="button" class="work-type-btn h-12 px-4 rounded-lg border-2 border-border-light dark:border-border-dark text-text-secondary-light dark:text-text-secondary-dark hover:border-primary hover:text-primary transition-colors font-medium" data-value="">
+All
+</button>
+<button type="button" class="work-type-btn h-12 px-4 rounded-lg border-2 border-border-light dark:border-border-dark text-text-secondary-light dark:text-text-secondary-dark hover:border-primary hover:text-primary transition-colors font-medium" data-value="remote">
+Remote
+</button>
+<button type="button" class="work-type-btn h-12 px-4 rounded-lg border-2 border-border-light dark:border-border-dark text-text-secondary-light dark:text-text-secondary-dark hover:border-primary hover:text-primary transition-colors font-medium" data-value="on-site">
+On-site
+</button>
+</div>
+</div>
+
+<!-- Stipend -->
+<div>
+<label class="block text-sm font-medium text-text-primary-light dark:text-text-primary-dark mb-3">Stipend</label>
+<div class="grid grid-cols-2 gap-3">
+<button type="button" class="stipend-btn h-12 px-4 rounded-lg border-2 border-border-light dark:border-border-dark text-text-secondary-light dark:text-text-secondary-dark hover:border-primary hover:text-primary transition-colors font-medium" data-value="">
+All
+</button>
+<button type="button" class="stipend-btn h-12 px-4 rounded-lg border-2 border-border-light dark:border-border-dark text-text-secondary-light dark:text-text-secondary-dark hover:border-primary hover:text-primary transition-colors font-medium" data-value="paid">
+Paid Only
+</button>
+</div>
+</div>
+</div>
+
+<div class="sticky bottom-0 bg-card-light dark:bg-card-dark border-t border-border-light dark:border-border-dark p-6 flex gap-3 z-10">
+<button id="clear-all-filters-btn" class="flex-1 h-12 px-6 rounded-lg border-2 border-border-light dark:border-border-dark text-text-secondary-light dark:text-text-secondary-dark hover:bg-background-light dark:hover:bg-background-dark font-medium transition-colors">
+Clear All
+</button>
+<button id="apply-filters-btn" class="flex-1 h-12 px-6 rounded-lg bg-primary text-white font-bold hover:opacity-90 transition-opacity">
+Apply Filters
+</button>
+</div>
+</div>
+</div>
+
+<!-- Empty State Message (hidden by default) -->
+<div id="no-results-message" class="hidden bg-card-light dark:bg-card-dark rounded-xl border border-border-light dark:border-border-dark p-12 text-center mb-6">
+<span class="material-symbols-outlined text-6xl text-text-secondary-light dark:text-text-secondary-dark mb-4 block">search_off</span>
+<h3 class="text-text-primary-light dark:text-text-primary-dark text-xl font-bold font-heading mb-2">No internships match your search</h3>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-base">Try adjusting your keywords or filters to find what you're looking for.</p>
+</div>
+
+<!-- Main Content Grid -->
+<div id="internships-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+</div>
+<!-- Pagination -->
+<nav aria-label="Pagination" class="flex items-center justify-between border-t border-border-light dark:border-gray-700 pt-6 mt-12">
+</nav>
+</div>
+</main>
+</div>
+
+<script src="../public/js/api-config.js"></script>
+<script>
+// Browse Internships - Full backend integration
+let currentPage = 1;
+let currentFilters = {
+  search: '',
+  location: '',
+  remote: false,
+  paidOnly: false
+};
+let totalResults = 0;
+let itemsPerPage = 6;
+
+window.addEventListener('DOMContentLoaded', async () => {
+  // Check authentication (now synchronous)
+  if (!requireAuth()) return;
+  if (!requireRole('student')) return;
+  
+  // Load internships
+  await loadInternships();
+  
+  // Setup event listeners
+  setupSearch();
+  setupFilters();
+  setupPagination();
+});
+
+async function loadInternships() {
+  showLoadingState();
+  
+  try {
+    // Build query parameters
+    const params = {
+      page: currentPage,
+      pageSize: itemsPerPage
+    };
+    
+    if (currentFilters.search) {
+      params.search = currentFilters.search;
+    }
+    
+    if (currentFilters.location) {
+      params.location = currentFilters.location;
+    }
+    
+    if (currentFilters.remote) {
+      params.internship_type = 'remote';
+    }
+    
+    if (currentFilters.paidOnly) {
+      params.min_stipend = 0.01; // Any positive amount
+    }
+    
+    console.log('Loading internships with params:', params);
+    
+    const response = await api.getInternships(params);
+    console.log('API Response:', response);
+    
+    // Extract data - handle different response formats
+    const data = response.data || response;
+    const internships = data.internships || [];
+    totalResults = data.total || 0;
+    const totalPages = data.totalPages || Math.ceil(totalResults / itemsPerPage);
+    
+    console.log(`Loaded ${internships.length} internships, total: ${totalResults}`);
+    
+    // Update UI
+    updateResultsCount(internships.length, totalResults);
+    updateFilterChips();
+    
+    if (internships.length === 0) {
+      showNoResults();
+    } else {
+      renderInternships(internships);
+    }
+    
+    // Update pagination
+    updatePagination(currentPage, totalPages);
+    
+  } catch (error) {
+    console.error('Failed to load internships:', error);
+    showError('Failed to load internships: ' + handleAPIError(error));
+  } finally {
+    hideLoadingState();
+  }
+}
+
+function renderInternships(internships) {
+  const grid = document.getElementById('internships-grid');
+  const noResults = document.getElementById('no-results-message');
+  
+  grid.classList.remove('hidden');
+  noResults.classList.add('hidden');
+  
+  grid.innerHTML = internships.map(internship => {
+    const company = internship.company || {};
+    const isNew = isRecent(internship.created_at);
+    const isRemote = internship.internship_type === 'remote';
+    const isPaid = internship.stipend_amount && internship.stipend_amount > 0;
+    
+    return `
+      <div class="internship-card flex flex-col bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark rounded-lg p-6 shadow-soft hover:shadow-soft-md transition-all duration-200 group cursor-pointer" onclick="viewInternshipDetails('${internship.id}')">
+        <div class="flex items-start justify-between mb-4">
+          <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-14 border border-border-light dark:border-border-dark ${!company.logo_url ? 'bg-gray-100 dark:bg-gray-800 flex items-center justify-center' : ''}" 
+               ${company.logo_url ? `style="background-image: url('${company.logo_url}')"` : ''}>
+            ${!company.logo_url ? `<span class="text-2xl font-bold text-gray-400">${(company.company_name || 'C').charAt(0).toUpperCase()}</span>` : ''}
+          </div>
+          <div class="flex items-center gap-2">
+            ${isNew ? '<span class="inline-flex items-center rounded-md bg-green-50 dark:bg-green-900/50 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300 ring-1 ring-inset ring-green-600/20">New</span>' : ''}
+            ${isRemote ? '<div class="flex items-center gap-1.5 py-1 px-2 rounded-md bg-blue-50 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-xs font-medium ring-1 ring-inset ring-blue-600/20"><span class="material-symbols-outlined !text-sm">wifi</span><span>Remote</span></div>' : ''}
+          </div>
+        </div>
+        
+        <h3 class="font-heading text-xl font-bold text-text-primary-light dark:text-text-primary-dark mb-1 group-hover:text-primary transition-colors line-clamp-2">${escapeHtml(internship.title)}</h3>
+        <p class="text-text-secondary-light dark:text-text-secondary-dark text-base font-medium mb-4">${escapeHtml(company.company_name || 'Company')}</p>
+        
+        <p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal mb-6 line-clamp-2 min-h-[40px]">${escapeHtml(internship.description || '')}</p>
+        
+        <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm text-text-secondary-light dark:text-text-secondary-dark mb-6">
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-base">location_on</span>
+            <span>${escapeHtml(internship.location || 'Not specified')}</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-base">schedule</span>
+            <span>${internship.duration_months ? internship.duration_months + ' months' : 'Flexible'}</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-base">payments</span>
+            <span>${isPaid ? (internship.stipend_amount && internship.stipend_currency ? `$${internship.stipend_amount}` : 'Paid') : 'Unpaid'}</span>
+          </div>
+        </div>
+        
+        <button class="mt-auto w-full flex items-center justify-center rounded-lg h-11 px-5 bg-primary/10 dark:bg-primary/20 text-primary text-base font-bold hover:bg-primary hover:text-white transition-colors">
+          View Details
+        </button>
+      </div>
+    `;
+  }).join('');
+}
+
+function setupSearch() {
+  const searchInput = document.getElementById('internship-search-input');
+  let searchTimeout;
+  
+  searchInput.addEventListener('input', function() {
+    clearTimeout(searchTimeout);
+    const query = this.value.trim();
+    
+    // Debounce search - wait 500ms after user stops typing
+    searchTimeout = setTimeout(() => {
+      currentFilters.search = query;
+      currentPage = 1; // Reset to first page
+      loadInternships();
+    }, 500);
+  });
+  
+  // Also trigger on Enter key
+  searchInput.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      clearTimeout(searchTimeout);
+      currentFilters.search = this.value.trim();
+      currentPage = 1;
+      loadInternships();
+    }
+  });
+}
+
+function setupFilters() {
+  const modal = document.getElementById('filters-modal');
+  const openBtn = document.getElementById('open-filters-btn');
+  const closeBtn = document.getElementById('close-modal-btn');
+  const applyBtn = document.getElementById('apply-filters-btn');
+  const clearAllBtn = document.getElementById('clear-all-filters-btn');
+  const locationInput = document.getElementById('modal-location-input');
+  
+  let tempFilters = { ...currentFilters };
+  
+  // Open modal
+  openBtn.addEventListener('click', () => {
+    // Pre-fill with current filters
+    locationInput.value = currentFilters.location || '';
+    
+    // Highlight selected work type
+    document.querySelectorAll('.work-type-btn').forEach(btn => {
+      const value = btn.dataset.value;
+      if ((value === 'remote' && currentFilters.remote) || (value === '' && !currentFilters.remote)) {
+        btn.classList.add('!border-primary', '!text-primary', '!bg-primary/10');
+      } else {
+        btn.classList.remove('!border-primary', '!text-primary', '!bg-primary/10');
+      }
+    });
+    
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  });
+  
+  // Close modal
+  const closeModal = () => {
+    modal.classList.add('hidden');
+    document.body.style.overflow = 'auto';
+  };
+  
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  
+  // Work type filter buttons
+  document.querySelectorAll('.work-type-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      // Remove active state from all
+      document.querySelectorAll('.work-type-btn').forEach(b => {
+        b.classList.remove('!border-primary', '!text-primary', '!bg-primary/10');
+      });
+      
+      // Add active state to clicked
+      this.classList.add('!border-primary', '!text-primary', '!bg-primary/10');
+      
+      // Update temp filter
+      const value = this.dataset.value;
+      tempFilters.remote = value === 'remote';
+    });
+  });
+  
+  // Stipend filter buttons
+  document.querySelectorAll('.stipend-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      // Remove active state from all
+      document.querySelectorAll('.stipend-btn').forEach(b => {
+        b.classList.remove('!border-primary', '!text-primary', '!bg-primary/10');
+      });
+      
+      // Add active state to clicked
+      this.classList.add('!border-primary', '!text-primary', '!bg-primary/10');
+      
+      // Update temp filter
+      const value = this.dataset.value;
+      tempFilters.paidOnly = value === 'paid';
+    });
+  });
+  
+  // Apply filters
+  applyBtn.addEventListener('click', () => {
+    // Get location value
+    const location = locationInput.value.trim();
+    
+    // Update current filters
+    currentFilters.location = location;
+    currentFilters.remote = tempFilters.remote || false;
+    currentFilters.paidOnly = tempFilters.paidOnly || false;
+    
+    // Update filter chips display
+    updateFilterChips();
+    
+    // Reset to first page and reload
+    currentPage = 1;
+    loadInternships();
+    
+    // Close modal
+    closeModal();
+  });
+  
+  // Clear all filters in modal
+  clearAllBtn.addEventListener('click', () => {
+    // Clear inputs
+    locationInput.value = '';
+    
+    // Reset buttons
+    document.querySelectorAll('.work-type-btn, .stipend-btn').forEach(btn => {
+      btn.classList.remove('!border-primary', '!text-primary', '!bg-primary/10');
+    });
+    
+    // Activate "All" buttons
+    document.querySelectorAll('.work-type-btn[data-value=""], .stipend-btn[data-value=""]').forEach(btn => {
+      btn.classList.add('!border-primary', '!text-primary', '!bg-primary/10');
+    });
+    
+    // Reset temp filters
+    tempFilters = {
+      search: currentFilters.search, // Keep search
+      location: '',
+      remote: false,
+      paidOnly: false
+    };
+  });
+}
+
+function updateFilterChips() {
+  const container = document.getElementById('active-filters-container');
+  const chips = [];
+  
+  // Location chip
+  if (currentFilters.location) {
+    chips.push(`
+      <div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary/10 dark:bg-primary/20 pl-4 pr-3 cursor-pointer group" onclick="removeFilter('location')">
+        <p class="text-primary text-sm font-medium leading-normal">Location: ${escapeHtml(currentFilters.location)}</p>
+        <span class="material-symbols-outlined text-primary text-lg group-hover:scale-110 transition-transform">close</span>
+      </div>
+    `);
+  }
+  
+  // Remote chip
+  if (currentFilters.remote) {
+    chips.push(`
+      <div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary/10 dark:bg-primary/20 pl-4 pr-3 cursor-pointer group" onclick="removeFilter('remote')">
+        <p class="text-primary text-sm font-medium leading-normal">Remote</p>
+        <span class="material-symbols-outlined text-primary text-lg group-hover:scale-110 transition-transform">close</span>
+      </div>
+    `);
+  }
+  
+  // Paid only chip
+  if (currentFilters.paidOnly) {
+    chips.push(`
+      <div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary/10 dark:bg-primary/20 pl-4 pr-3 cursor-pointer group" onclick="removeFilter('paidOnly')">
+        <p class="text-primary text-sm font-medium leading-normal">Paid Only</p>
+        <span class="material-symbols-outlined text-primary text-lg group-hover:scale-110 transition-transform">close</span>
+      </div>
+    `);
+  }
+  
+  // Clear all link (only show if there are active filters)
+  if (chips.length > 0) {
+    chips.push(`
+      <a class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium self-center hover:text-primary transition-colors cursor-pointer" onclick="clearAllFilters()">Clear all</a>
+    `);
+  }
+  
+  container.innerHTML = chips.join('');
+}
+
+function removeFilter(filterType) {
+  if (filterType === 'location') {
+    currentFilters.location = '';
+  } else if (filterType === 'remote') {
+    currentFilters.remote = false;
+  } else if (filterType === 'paidOnly') {
+    currentFilters.paidOnly = false;
+  }
+  
+  updateFilterChips();
+  currentPage = 1;
+  loadInternships();
+}
+
+function clearAllFilters() {
+  currentFilters = {
+    search: '',
+    location: '',
+    remote: false,
+    paidOnly: false
+  };
+  
+  // Clear search input
+  document.getElementById('internship-search-input').value = '';
+  
+  updateFilterChips();
+  currentPage = 1;
+  loadInternships();
+}
+
+function setupPagination() {
+  // Will be updated dynamically in updatePagination()
+}
+
+function updatePagination(page, totalPages) {
+  const paginationContainer = document.querySelector('nav[aria-label="Pagination"]');
+  if (!paginationContainer) return;
+  
+  const startItem = totalResults === 0 ? 0 : (page - 1) * itemsPerPage + 1;
+  const endItem = Math.min(page * itemsPerPage, totalResults);
+  
+  paginationContainer.innerHTML = `
+    <div class="hidden sm:block">
+      <p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">
+        Showing
+        <span class="font-medium text-text-primary-light dark:text-text-primary-dark">${startItem}</span>
+        to
+        <span class="font-medium text-text-primary-light dark:text-text-primary-dark">${endItem}</span>
+        of
+        <span class="font-medium text-text-primary-light dark:text-text-primary-dark">${totalResults}</span>
+        results
+      </p>
+    </div>
+    <div class="flex flex-1 justify-between sm:justify-end gap-2">
+      <button 
+        id="prevBtn"
+        class="relative inline-flex items-center rounded-lg border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark px-4 py-2 text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:bg-background-light dark:hover:bg-background-dark disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+        ${page <= 1 ? 'disabled' : ''}>
+        Previous
+      </button>
+      <button 
+        id="nextBtn"
+        class="relative inline-flex items-center rounded-lg border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark px-4 py-2 text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:bg-background-light dark:hover:bg-background-dark disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+        ${page >= totalPages ? 'disabled' : ''}>
+        Next
+      </button>
+    </div>
+  `;
+  
+  // Add event listeners
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      if (currentPage > 1) {
+        currentPage--;
+        loadInternships();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  }
+  
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      if (currentPage < totalPages) {
+        currentPage++;
+        loadInternships();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  }
+}
+
+function updateResultsCount(showing, total) {
+  document.getElementById('internship-count').textContent = total;
+}
+
+function showNoResults() {
+  document.getElementById('internships-grid').classList.add('hidden');
+  document.getElementById('no-results-message').classList.remove('hidden');
+}
+
+function showLoadingState() {
+  const grid = document.getElementById('internships-grid');
+  grid.classList.remove('hidden');
+  document.getElementById('no-results-message').classList.add('hidden');
+  
+  // Show 6 skeleton cards
+  grid.innerHTML = Array(6).fill(0).map(() => `
+    <div class="flex flex-col bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark rounded-lg p-6 shadow-soft animate-pulse">
+      <div class="flex items-start justify-between mb-4">
+        <div class="skeleton bg-gray-200 dark:bg-gray-700 rounded-lg size-14"></div>
+        <div class="skeleton bg-gray-200 dark:bg-gray-700 h-6 w-16 rounded-md"></div>
+      </div>
+      
+      <div class="skeleton bg-gray-200 dark:bg-gray-700 h-6 w-3/4 rounded mb-2"></div>
+      <div class="skeleton bg-gray-200 dark:bg-gray-700 h-5 w-1/2 rounded mb-4"></div>
+      
+      <div class="skeleton bg-gray-200 dark:bg-gray-700 h-4 w-full rounded mb-2"></div>
+      <div class="skeleton bg-gray-200 dark:bg-gray-700 h-4 w-5/6 rounded mb-6"></div>
+      
+      <div class="flex gap-4 mb-6">
+        <div class="skeleton bg-gray-200 dark:bg-gray-700 h-4 w-20 rounded"></div>
+        <div class="skeleton bg-gray-200 dark:bg-gray-700 h-4 w-20 rounded"></div>
+        <div class="skeleton bg-gray-200 dark:bg-gray-700 h-4 w-20 rounded"></div>
+      </div>
+      
+      <div class="skeleton bg-gray-200 dark:bg-gray-700 h-11 w-full rounded-lg mt-auto"></div>
+    </div>
+  `).join('');
+}
+
+function hideLoadingState() {
+  // Loading state is replaced by actual content
+}
+
+function showError(message) {
+  const grid = document.getElementById('internships-grid');
+  grid.innerHTML = `
+    <div class="col-span-full bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-6 text-center">
+      <span class="material-symbols-outlined text-4xl text-red-600 dark:text-red-400 mb-2 block">error</span>
+      <p class="text-red-700 dark:text-red-300 font-medium">${message}</p>
+    </div>
+  `;
+}
+
+function viewInternshipDetails(internshipId) {
+  // Go to Internship Details page instead of Apply page
+  window.location.href = `Internship Details.html?id=${internshipId}`;
+}
+
+// Helper functions
+function isRecent(dateString) {
+  if (!dateString) return false;
+  const date = new Date(dateString);
+  const now = new Date();
+  const daysDiff = (now - date) / (1000 * 60 * 60 * 24);
+  return daysDiff <= 7;
+}
+
+function escapeHtml(text) {
+  if (!text) return '';
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// Logout handler
+document.querySelector('a[href="Student Login.html"]').addEventListener('click', async (e) => {
+  e.preventDefault();
+  try {
+    await api.logout();
+  } catch (error) {
+    console.error('Logout error:', error);
+  }
+  localStorage.removeItem('authToken');
+  window.location.href = 'Student Login.html';
+});
+</script>
+</html>

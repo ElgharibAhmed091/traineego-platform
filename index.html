@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>TraineeGo - Find Your Dream Internship Today</title>
+    <meta name="description"
+        content="Connect with top companies and launch your career. Browse thousands of internship opportunities across UAE, Saudi Arabia, and the Middle East." />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Poppins:wght@600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff6a00",
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#111827",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1F2937",
+                        "text-primary-light": "#1A202C",
+                        "text-primary-dark": "#F9FAFB",
+                        "text-secondary-light": "#6B7280",
+                        "text-secondary-dark": "#9CA3AF",
+                        "border-light": "#E5E7EB",
+                        "border-dark": "#374151"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "heading": ["Poppins", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07)',
+                        'hover': '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)',
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-text-primary-light dark:text-text-primary-dark antialiased">
+    <div class="relative flex min-h-screen w-full flex-col">
+        <!-- Navigation Header -->
+        <header
+            class="sticky top-0 z-50 bg-card-light/95 dark:bg-card-dark/95 backdrop-blur-sm border-b border-border-light dark:border-border-dark">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex h-20 items-center justify-between">
+                    <!-- Logo -->
+                    <a href="index.html" class="flex items-center gap-3 group">
+                        <div
+                            class="size-10 rounded-full bg-primary flex items-center justify-center text-white font-bold text-lg transition-transform group-hover:scale-105">
+                            T</div>
+                        <h2 class="text-2xl font-bold font-heading text-text-primary-light dark:text-text-primary-dark">
+                            TraineeGo</h2>
+                    </a>
+                    <!-- Desktop Navigation -->
+                    <nav class="hidden items-center gap-8 md:flex">
+                        <a class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-primary transition-colors"
+                            href="Students/Student Login.html">Browse Internships</a>
+                        <a class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-primary transition-colors"
+                            href="#how-it-works">How It Works</a>
+                        <a class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-primary transition-colors"
+                            href="#for-students">For Students</a>
+                        <a class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-primary transition-colors"
+                            href="#testimonials">Success Stories</a>
+                    </nav>
+                    <!-- Action Buttons -->
+                    <div class="flex items-center gap-3">
+                        <a href="Students/Student Login.html"
+                            class="hidden sm:flex items-center justify-center h-10 px-5 rounded-lg text-sm font-semibold text-text-primary-light dark:text-text-primary-dark hover:bg-background-light dark:hover:bg-background-dark transition-colors">
+                            Log In
+                        </a>
+                        <a href="Students/Student Registration.html"
+                            class="flex items-center justify-center h-10 px-6 rounded-lg bg-primary text-white text-sm font-bold hover:opacity-90 transition-opacity shadow-sm">
+                            Get Started
+                        </a>
+                        <a href="Company/Company Login.html"
+                            class="hidden lg:flex items-center justify-center h-10 px-5 rounded-lg border border-border-light dark:border-border-dark text-sm font-semibold text-text-primary-light dark:text-text-primary-dark hover:bg-background-light dark:hover:bg-background-dark transition-colors">
+                            For Companies
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-grow">
+            <!-- Hero Section -->
+            <section class="relative py-20 md:py-32 overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-primary/5"></div>
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative">
+                    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+                        <!-- Hero Content -->
+                        <div class="flex flex-col gap-8 text-center lg:text-left">
+                            <div class="flex flex-col gap-6">
+                                <h1
+                                    class="text-4xl font-extrabold font-heading tracking-tight sm:text-5xl lg:text-6xl text-text-primary-light dark:text-text-primary-dark leading-tight">
+                                    Launch Your Career with the Perfect <span class="text-primary">Internship</span>
+                                </h1>
+                                <p
+                                    class="text-lg sm:text-xl text-text-secondary-light dark:text-text-secondary-dark max-w-2xl">
+                                    Connect with leading companies across the UAE, Saudi Arabia, and beyond. Find
+                                    opportunities that match your skills and kickstart your professional journey.
+                                </p>
+                            </div>
+                            <!-- Stats -->
+                            <div class="grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0">
+                                <div class="text-center lg:text-left">
+                                    <p class="text-3xl font-bold text-primary">2,500+</p>
+                                    <p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Active
+                                        Internships</p>
+                                </div>
+                                <div class="text-center lg:text-left">
+                                    <p class="text-3xl font-bold text-primary">500+</p>
+                                    <p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Top
+                                        Companies</p>
+                                </div>
+                                <div class="text-center lg:text-left">
+                                    <p class="text-3xl font-bold text-primary">15k+</p>
+                                    <p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Students
+                                        Hired</p>
+                                </div>
+                            </div>
+                            <!-- CTA Buttons -->
+                            <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+                                <a href="Students/Student Login.html"
+                                    class="flex items-center justify-center h-14 px-8 rounded-lg bg-primary text-white text-base font-bold hover:opacity-90 transition-opacity shadow-lg hover:shadow-xl">
+                                    Find Your Internship
+                                </a>
+                                <a href="Students/Student Login.html"
+                                    class="flex items-center justify-center h-14 px-8 rounded-lg border-2 border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark text-text-primary-light dark:text-text-primary-dark text-base font-bold hover:border-primary hover:bg-primary/5 transition-all">
+                                    Browse Opportunities
+                                </a>
+                            </div>
+                        </div>
+                        <!-- Hero Image -->
+                        <div class="flex items-center justify-center lg:justify-end">
+                            <div class="relative w-full max-w-lg">
+                                <div
+                                    class="absolute -inset-4 bg-gradient-to-r from-primary/20 to-primary/10 rounded-2xl blur-2xl">
+                                </div>
+                                <div
+                                    class="relative aspect-square bg-gradient-to-br from-primary/10 to-primary/5 rounded-2xl p-8 border border-border-light dark:border-border-dark shadow-soft">
+                                    <img class="h-full w-full object-cover rounded-xl"
+                                        alt="Students collaborating in modern workspace"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAF6IZUM_TKvVykfddof2xOPRbwqw1U30zKyGD53GgZ7ZYoK8mDs2F-_FeW4BGCl5jv3WkCbyPyKMr4Hhf1ee7N8iyaxkN-RbFWw5KuYiS5YwWS35kLI-9DGj-8Y2phNl-MW2kUZHsFB_Y1fX0rOTt6Vwn5_o3WEvfl6p-tII7YcVS0l5w1mr1hLuziXUmq9l5MzxmUr5DZZha15woZlS46We1MVBS8FVcuaaBG9_k35bbdqMa1KLTOc6ojHJL9R0H8OKCOgEQVeMIG" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Internships -->
+            <section class="py-20 md:py-28">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col gap-12">
+                        <div class="max-w-3xl">
+                            <h2
+                                class="text-3xl font-bold font-heading tracking-tight md:text-4xl text-text-primary-light dark:text-text-primary-dark mb-4">
+                                Featured Opportunities
+                            </h2>
+                            <p class="text-lg text-text-secondary-light dark:text-text-secondary-dark">
+                                Explore hand-picked internships from top companies actively hiring students like you.
+                            </p>
+                        </div>
+                        <!-- Internship Cards -->
+                        <div id="featured-internships-container"
+                            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- Loading Skeletons -->
+                            <div
+                                class="rounded-xl border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark p-6 shadow-soft">
+                                <div class="flex items-start justify-between mb-4">
+                                    <div class="size-12 rounded-lg bg-gray-200 dark:bg-gray-700 animate-pulse"></div>
+                                    <div class="h-6 w-20 bg-gray-200 dark:bg-gray-700 rounded-full animate-pulse"></div>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="h-6 w-3/4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                                    <div class="h-4 w-1/2 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                                    <div class="flex gap-4 pt-2">
+                                        <div class="h-4 w-24 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                                        <div class="h-4 w-24 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2 pt-4">
+                                    <div class="h-6 w-16 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                                    <div class="h-6 w-16 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                                    <div class="h-6 w-16 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                                </div>
+                            </div>
+                            <div
+                                class="rounded-xl border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark p-6 shadow-soft">
+                                <div class="flex items-start justify-between mb-4">
+                                    <div class="size-12 rounded-lg bg-gray-200 dark:bg-gray-700 animate-pulse"></div>
+                                    <div class="h-6 w-20 bg-gray-200 dark:bg-gray-700 rounded-full animate-pulse"></div>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="h-6 w-3/4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                                    <div class="h-4 w-1/2 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                                    <div class="flex gap-4 pt-2">
+                                        <div class="h-4 w-24 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                                        <div class="h-4 w-24 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2 pt-4">
+                                    <div class="h-6 w-16 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                                    <div class="h-6 w-16 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                                    <div class="h-6 w-16 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                                </div>
+                            </div>
+                            <div
+                                class="rounded-xl border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark p-6 shadow-soft">
+                                <div class="flex items-start justify-between mb-4">
+                                    <div class="size-12 rounded-lg bg-gray-200 dark:bg-gray-700 animate-pulse"></div>
+                                    <div class="h-6 w-20 bg-gray-200 dark:bg-gray-700 rounded-full animate-pulse"></div>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="h-6 w-3/4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                                    <div class="h-4 w-1/2 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                                    <div class="flex gap-4 pt-2">
+                                        <div class="h-4 w-24 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                                        <div class="h-4 w-24 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2 pt-4">
+                                    <div class="h-6 w-16 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                                    <div class="h-6 w-16 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                                    <div class="h-6 w-16 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <a href="Students/Student Login.html"
+                                class="inline-flex items-center justify-center gap-2 h-12 px-8 rounded-lg border-2 border-primary text-primary text-base font-bold hover:bg-primary hover:text-white transition-all">
+                                View All Internships
+                                <span class="material-symbols-outlined">arrow_forward</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Benefits Section -->
+            <section id="for-students" class="py-20 md:py-28 bg-card-light dark:bg-card-dark">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col gap-16">
+                        <div class="mx-auto max-w-3xl text-center">
+                            <h2
+                                class="text-3xl font-bold font-heading tracking-tight md:text-4xl text-text-primary-light dark:text-text-primary-dark mb-4">
+                                Everything You Need to Succeed
+                            </h2>
+                            <p class="text-lg text-text-secondary-light dark:text-text-secondary-dark">
+                                From discovering opportunities to landing your dream role, we've got you covered every
+                                step of the way.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                            <!-- Feature 1 -->
+                            <div
+                                class="flex flex-col gap-4 rounded-xl border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark p-6 hover:border-primary/50 transition-colors">
+                                <div
+                                    class="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                    <span class="material-symbols-outlined text-3xl">person_search</span>
+                                </div>
+                                <div class="flex flex-col gap-2">
+                                    <h3
+                                        class="text-xl font-bold font-heading text-text-primary-light dark:text-text-primary-dark">
+                                        Smart Matching</h3>
+                                    <p class="text-text-secondary-light dark:text-text-secondary-dark">Our AI-powered
+                                        algorithm matches you with internships that align with your skills, interests,
+                                        and career goals.</p>
+                                </div>
+                            </div>
+                            <!-- Feature 2 -->
+                            <div
+                                class="flex flex-col gap-4 rounded-xl border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark p-6 hover:border-primary/50 transition-colors">
+                                <div
+                                    class="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                    <span class="material-symbols-outlined text-3xl">speed</span>
+                                </div>
+                                <div class="flex flex-col gap-2">
+                                    <h3
+                                        class="text-xl font-bold font-heading text-text-primary-light dark:text-text-primary-dark">
+                                        One-Click Apply</h3>
+                                    <p class="text-text-secondary-light dark:text-text-secondary-dark">Build your
+                                        profile once and apply to multiple internships instantly. No more filling out
+                                        the same forms repeatedly.</p>
+                                </div>
+                            </div>
+                            <!-- Feature 3 -->
+                            <div
+                                class="flex flex-col gap-4 rounded-xl border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark p-6 hover:border-primary/50 transition-colors">
+                                <div
+                                    class="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                    <span class="material-symbols-outlined text-3xl">notifications_active</span>
+                                </div>
+                                <div class="flex flex-col gap-2">
+                                    <h3
+                                        class="text-xl font-bold font-heading text-text-primary-light dark:text-text-primary-dark">
+                                        Real-Time Updates</h3>
+                                    <p class="text-text-secondary-light dark:text-text-secondary-dark">Get instant
+                                        notifications when companies view your profile or update your application
+                                        status.</p>
+                                </div>
+                            </div>
+                            <!-- Feature 4 -->
+                            <div
+                                class="flex flex-col gap-4 rounded-xl border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark p-6 hover:border-primary/50 transition-colors">
+                                <div
+                                    class="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                    <span class="material-symbols-outlined text-3xl">school</span>
+                                </div>
+                                <div class="flex flex-col gap-2">
+                                    <h3
+                                        class="text-xl font-bold font-heading text-text-primary-light dark:text-text-primary-dark">
+                                        Career Resources</h3>
+                                    <p class="text-text-secondary-light dark:text-text-secondary-dark">Access expert
+                                        resume tips, interview preparation guides, and career advice from industry
+                                        professionals.</p>
+                                </div>
+                            </div>
+                            <!-- Feature 5 -->
+                            <div
+                                class="flex flex-col gap-4 rounded-xl border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark p-6 hover:border-primary/50 transition-colors">
+                                <div
+                                    class="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                    <span class="material-symbols-outlined text-3xl">verified</span>
+                                </div>
+                                <div class="flex flex-col gap-2">
+                                    <h3
+                                        class="text-xl font-bold font-heading text-text-primary-light dark:text-text-primary-dark">
+                                        Verified Companies</h3>
+                                    <p class="text-text-secondary-light dark:text-text-secondary-dark">Every company on
+                                        our platform is thoroughly vetted to ensure legitimate opportunities and safe
+                                        experiences.</p>
+                                </div>
+                            </div>
+                            <!-- Feature 6 -->
+                            <div
+                                class="flex flex-col gap-4 rounded-xl border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark p-6 hover:border-primary/50 transition-colors">
+                                <div
+                                    class="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                    <span class="material-symbols-outlined text-3xl">support_agent</span>
+                                </div>
+                                <div class="flex flex-col gap-2">
+                                    <h3
+                                        class="text-xl font-bold font-heading text-text-primary-light dark:text-text-primary-dark">
+                                        Dedicated Support</h3>
+                                    <p class="text-text-secondary-light dark:text-text-secondary-dark">Our support team
+                                        is here to help you navigate your internship search and answer any questions.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works Section -->
+            <section id="how-it-works" class="py-20 md:py-28">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="mx-auto max-w-3xl text-center mb-16">
+                        <h2
+                            class="text-3xl font-bold font-heading tracking-tight md:text-4xl text-text-primary-light dark:text-text-primary-dark mb-4">
+                            How TraineeGo Works</h2>
+                        <p class="text-lg text-text-secondary-light dark:text-text-secondary-dark">Land your dream
+                            internship in three simple steps</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
+                        <!-- Connector Line (Desktop) -->
+                        <div
+                            class="hidden md:block absolute top-8 left-0 right-0 h-0.5 bg-gradient-to-r from-primary via-primary to-primary mx-24">
+                        </div>
+                        <!-- Step 1 -->
+                        <div class="flex flex-col items-center gap-6 text-center relative">
+                            <div
+                                class="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-white text-2xl font-bold shadow-lg z-10">
+                                1</div>
+                            <div class="flex flex-col gap-3">
+                                <h3
+                                    class="text-xl font-bold font-heading text-text-primary-light dark:text-text-primary-dark">
+                                    Build Your Profile</h3>
+                                <p class="text-text-secondary-light dark:text-text-secondary-dark">Create a compelling
+                                    profile showcasing your education, skills, projects, and achievements in minutes.
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="flex flex-col items-center gap-6 text-center relative">
+                            <div
+                                class="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-white text-2xl font-bold shadow-lg z-10">
+                                2</div>
+                            <div class="flex flex-col gap-3">
+                                <h3
+                                    class="text-xl font-bold font-heading text-text-primary-light dark:text-text-primary-dark">
+                                    Discover & Apply</h3>
+                                <p class="text-text-secondary-light dark:text-text-secondary-dark">Browse curated
+                                    internships from 500+ top companies and apply instantly with
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-12">
+                        <a href="Students/Student Registration.html"
+                            class="inline-flex items-center justify-center h-14 px-10 rounded-lg bg-primary text-white text-base font-bold hover:opacity-90 transition-opacity shadow-lg">
+                            Start Your Journey Today
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Final CTA Section -->
+            <section class="py-20 md:py-32">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div
+                        class="max-w-4xl mx-auto text-center bg-gradient-to-br from-primary to-primary/80 p-12 md:p-20 rounded-2xl shadow-xl relative overflow-hidden">
+                        <div
+                            class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAxMCAwIEwgMCAwIDAgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC4xIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+')] opacity-30">
+                        </div>
+                        <div class="relative z-10">
+                            <h2 class="text-3xl font-bold font-heading tracking-tight md:text-5xl text-white mb-6">
+                                Ready to Launch Your Career?
+                            </h2>
+                            <p class="text-lg md:text-xl text-white/90 mb-8 max-w-2xl mx-auto">
+                                Join 15,000+ students who have already found their dream internships through TraineeGo.
+                                Your future starts here.
+                            </p>
+                            <div class="flex flex-wrap justify-center gap-4">
+                                <a href="Students/Student Registration.html"
+                                    class="flex items-center justify-center h-14 px-10 rounded-lg bg-white text-primary text-base font-bold hover:bg-white/90 transition-all shadow-lg hover:shadow-xl">
+                                    Get Started for Free
+                                </a>
+                                <a href="Students/Student Login.html"
+                                    class="flex items-center justify-center h-14 px-10 rounded-lg border-2 border-white text-white text-base font-bold hover:bg-white hover:text-primary transition-all">
+                                    Explore Internships
+                                </a>
+                            </div>
+                            <p class="mt-6 text-sm text-white/80">No credit card required • Free forever • 2,500+ active
+                                positions</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-card-light dark:bg-card-dark border-t border-border-light dark:border-border-dark">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+                    <!-- For Students -->
+                    <div>
+                        <h3 class="font-bold text-text-primary-light dark:text-text-primary-dark mb-4">For Students</h3>
+                        <ul class="space-y-3">
+                            <li><a class="text-sm text-text-secondary-light dark:text-text-secondary-dark hover:text-primary transition-colors"
+                                    href="Students/Student Login.html">Browse Internships</a></li>
+                            <li><a class="text-sm text-text-secondary-light dark:text-text-secondary-dark hover:text-primary transition-colors"
+                                    href="Students/Student Registration.html">Create Profile</a></li>
+                            <li><a class="text-sm text-text-secondary-light dark:text-text-secondary-dark hover:text-primary transition-colors"
+                                    href="Students/Student Login.html">My Applications</a></li>
+                            <li><a class="text-sm text-text-secondary-light dark:text-text-secondary-dark hover:text-primary transition-colors"
+                                    href="Students/Student Login.html">Career Resources</a></li>
+                        </ul>
+                    </div>
+                </div>
+        </footer>
+    </div>
+    <!-- Include API Configuration -->
+    <script src="public/js/api-config.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const container = document.getElementById('featured-internships-container');
+
+            try {
+                // Fetch featured internships
+                // Filter: active/open, newest first, limit 3
+                const params = {
+                    status: 'open',
+                    sort: 'created_at:desc',
+                    limit: 3
+                };
+
+                console.log('Fetching featured internships with params:', params);
+                const response = await api.getInternships(params);
+                console.log('Featured internships response:', response);
+
+                // Extract data - handle different response formats matching Browes Internships.html logic
+                const data = response.data || response;
+                // The API might return { internships: [...] } or just [...]
+                const internships = Array.isArray(data) ? data : (data.internships || []);
+
+                console.log('Parsed internships:', internships);
+
+                // Clear loading skeletons
+                container.innerHTML = '';
+
+                if (!internships || internships.length === 0) {
+                    container.innerHTML = `
+                        <div class="col-span-full text-center py-12">
+                            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
+                                <span class="material-symbols-outlined text-3xl text-primary">work_off</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-text-primary-light dark:text-text-primary-dark mb-2">No Featured Internships Yet</h3>
+                            <p class="text-text-secondary-light dark:text-text-secondary-dark mb-6">Check back soon for new opportunities!</p>
+                            <a href="Students/Student Login.html" class="text-primary font-semibold hover:underline">View all internships</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Render internships
+                internships.forEach(internship => {
+                    const card = createInternshipCard(internship);
+                    container.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error('Error fetching featured internships:', error);
+
+                // Show more detailed error in console, but friendly message in UI
+                const errorMessage = error.message || 'Unknown error';
+                console.error('Detailed error:', errorMessage);
+
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-red-100 dark:bg-red-900/30 mb-4">
+                            <span class="material-symbols-outlined text-3xl text-red-600 dark:text-red-400">error_outline</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-text-primary-light dark:text-text-primary-dark mb-2">Unable to Load Internships</h3>
+                        <p class="text-text-secondary-light dark:text-text-secondary-dark mb-6">We couldn't fetch the featured opportunities at this time.</p>
+                        <a href="Students/Student Login.html" class="text-primary font-semibold hover:underline">Browse all internships</a>
+                    </div>
+                `;
+            }
+        });
+
+        function createInternshipCard(internship) {
+            const card = document.createElement('a');
+            card.href = 'Students/Student Login.html'; // Redirect to login/browse for details
+            card.className = 'group flex flex-col gap-4 rounded-xl border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark p-6 shadow-soft hover:shadow-hover hover:border-primary/50 transition-all cursor-pointer';
+
+            // Format salary
+            const salary = internship.salary_min && internship.salary_max
+                ? `${internship.currency || 'AED'} ${internship.salary_min}-${internship.salary_max}/mo`
+                : (internship.salary_min ? `${internship.currency || 'AED'} ${internship.salary_min}/mo` : 'Unpaid');
+
+            // Handle stipend if salary fields are missing (based on Browes Internships.html logic)
+            const displaySalary = (internship.stipend_amount && internship.stipend_amount > 0)
+                ? `${internship.stipend_currency || '$'}${internship.stipend_amount}`
+                : (salary !== 'Unpaid' ? salary : 'Unpaid');
+
+            // Get skills (assuming it's an array of strings or objects)
+            const skills = Array.isArray(internship.skills) ? internship.skills.slice(0, 3) : [];
+
+            // Determine icon based on title/category (simple heuristic)
+            let icon = 'work';
+            let iconColor = 'text-blue-600 dark:text-blue-400';
+            let iconBg = 'bg-blue-100 dark:bg-blue-900/30';
+
+            const title = (internship.title || '').toLowerCase();
+            if (title.includes('design') || title.includes('ui') || title.includes('ux')) {
+                icon = 'palette';
+                iconColor = 'text-purple-600 dark:text-purple-400';
+                iconBg = 'bg-purple-100 dark:bg-purple-900/30';
+            } else if (title.includes('marketing') || title.includes('social')) {
+                icon = 'campaign';
+                iconColor = 'text-orange-600 dark:text-orange-400';
+                iconBg = 'bg-orange-100 dark:bg-orange-900/30';
+            } else if (title.includes('data') || title.includes('analytics')) {
+                icon = 'analytics';
+                iconColor = 'text-green-600 dark:text-green-400';
+                iconBg = 'bg-green-100 dark:bg-green-900/30';
+            }
+
+            // Company name fallback
+            const companyName = internship.company ? internship.company.company_name : (internship.company_name || 'Confidential Company');
+
+            card.innerHTML = `
+                <div class="flex items-start justify-between">
+                    <div class="size-12 rounded-lg ${iconBg} flex items-center justify-center">
+                        <span class="material-symbols-outlined ${iconColor}">${icon}</span>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary capitalize">
+                        ${internship.internship_type || internship.type || 'Full-time'}
+                    </span>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <h3 class="text-lg font-bold font-heading text-text-primary-light dark:text-text-primary-dark group-hover:text-primary transition-colors line-clamp-1">
+                        ${internship.title}
+                    </h3>
+                    <p class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark line-clamp-1">
+                        ${companyName}
+                    </p>
+                    <div class="flex items-center gap-4 text-sm text-text-secondary-light dark:text-text-secondary-dark mt-2">
+                        <div class="flex items-center gap-1">
+                            <span class="material-symbols-outlined text-base">location_on</span>
+                            <span class="line-clamp-1">${internship.location || 'Remote'}</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <span class="material-symbols-outlined text-base">payments</span>
+                            <span>${displaySalary}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2">
+                    ${skills.map(skill => `
+                        <span class="px-2 py-1 rounded text-xs font-medium bg-gray-100 dark:bg-gray-800 text-text-secondary-light dark:text-text-secondary-dark">
+                            ${typeof skill === 'string' ? skill : (skill.name || skill)}
+                        </span>
+                    `).join('')}
+                </div>
+            `;
+
+            return card;
+        }
+    </script>
+</body>
+
+</html>

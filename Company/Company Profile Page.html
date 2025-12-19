@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TraineeGo - Company Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+</style>
+<script>
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                "primary": "#ff6a00",
+                "background-light": "#F9FAFB",
+                "background-dark": "#1A202C",
+                "card-light": "#ffffff",
+                "card-dark": "#23170f",
+                "text-primary-light": "#1A202C",
+                "text-primary-dark": "#f8f7f5",
+                "text-secondary-light": "#6B7280",
+                "text-secondary-dark": "#A0AEC0",
+                "border-light": "#E5E7EB",
+                "border-dark": "#4A5568",
+            },
+            fontFamily: {
+                "display": ["Inter", "sans-serif"],
+                "heading": ["Poppins", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+            boxShadow: {
+                'soft': '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)',
+            }
+        },
+    },
+}
+</script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-screen w-72 flex-shrink-0 bg-card-light dark:bg-card-dark border-r border-border-light dark:border-border-dark">
+<div class="flex h-full flex-col p-6">
+<!-- Logo -->
+<div class="flex items-center gap-3 mb-8">
+<div class="size-10 rounded-full bg-primary flex items-center justify-center text-white font-bold text-lg">T</div>
+<div class="flex flex-col">
+<h1 class="text-text-primary-light dark:text-text-primary-dark text-lg font-bold font-heading leading-tight">TraineeGo</h1>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs font-normal leading-tight">Company Portal</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="Company Dashboard.html">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<p class="text-sm font-medium">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="My Internships Pages.html">
+<span class="material-symbols-outlined text-xl">work</span>
+<p class="text-sm font-medium">Internships</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="Applications Management.html">
+<span class="material-symbols-outlined text-xl">group</span>
+<p class="text-sm font-medium">Applicants</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-[#FFF4ED] text-primary" href="Company Profile Page.html">
+<span class="material-symbols-outlined text-xl">business</span>
+<p class="text-sm font-semibold">Profile</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<p class="text-sm font-medium">Settings</p>
+</a>
+</nav>
+<!-- Logout at Bottom -->
+<div class="pt-4 border-t border-border-light dark:border-border-dark">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="Company Login.html">
+<span class="material-symbols-outlined text-xl">logout</span>
+<p class="text-sm font-medium">Log Out</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-72 p-10 overflow-y-auto">
+<div class="mx-auto max-w-4xl">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 mb-6">
+<a class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-primary" href="Company Dashboard.html">Dashboard</a>
+<span class="text-sm text-text-secondary-light dark:text-text-secondary-dark">/</span>
+<span class="text-sm font-medium text-text-primary-light dark:text-text-primary-dark">Company Profile</span>
+</div>
+<!-- Page Heading -->
+<div class="mb-8">
+<h1 class="text-[32px] font-bold font-heading text-text-primary-light dark:text-text-primary-dark mb-2">Company Profile</h1>
+<p class="text-base text-text-secondary-light dark:text-text-secondary-dark">Manage and update your company's public information.</p>
+</div>
+<!-- Profile Sections -->
+<div class="flex flex-col gap-6">
+<!-- Company Details Section -->
+<div class="rounded-lg border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark shadow-soft">
+<div class="border-b border-border-light dark:border-border-dark p-6">
+<h2 class="text-lg font-bold font-heading text-text-primary-light dark:text-text-primary-dark">Company Details</h2>
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark mt-1">Provide information about your company.</p>
+</div>
+<div class="grid grid-cols-1 gap-6 p-6 sm:grid-cols-2">
+<div class="sm:col-span-2">
+<label class="block text-sm font-medium text-text-primary-light dark:text-text-primary-dark mb-2" for="company-name">Company Name</label>
+<input class="w-full rounded-lg border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark text-sm text-text-primary-light dark:text-text-primary-dark p-3 focus:border-primary focus:ring-primary" id="company-name" type="text" value="Innovate Inc."/>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-primary-light dark:text-text-primary-dark mb-2" for="industry">Industry</label>
+<select class="w-full rounded-lg border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark text-sm text-text-primary-light dark:text-text-primary-dark p-3 focus:border-primary focus:ring-primary" id="industry">
+<option>Technology</option>
+<option>Finance</option>
+<option>Healthcare</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-primary-light dark:text-text-primary-dark mb-2" for="company-size">Company Size</label>
+<select class="w-full rounded-lg border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark text-sm text-text-primary-light dark:text-text-primary-dark p-3 focus:border-primary focus:ring-primary" id="company-size">
+<option>1-10 employees</option>
+<option selected="">11-50 employees</option>
+<option>51-200 employees</option>
+<option>201+ employees</option>
+</select>
+</div>
+<div class="sm:col-span-2">
+<label class="block text-sm font-medium text-text-primary-light dark:text-text-primary-dark mb-2" for="website-url">Website URL</label>
+<input class="w-full rounded-lg border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark text-sm text-text-primary-light dark:text-text-primary-dark p-3 focus:border-primary focus:ring-primary" id="website-url" type="url" value="https://www.innovate.inc"/>
+</div>
+<div class="sm:col-span-2">
+<label class="block text-sm font-medium text-text-primary-light dark:text-text-primary-dark mb-2" for="about-us">About Us</label>
+<textarea class="w-full rounded-lg border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark text-sm text-text-primary-light dark:text-text-primary-dark p-3 focus:border-primary focus:ring-primary" id="about-us" rows="4">Innovate Inc. is a leading technology firm specializing in creating cutting-edge solutions for modern businesses. We believe in the power of internships to foster new talent.</textarea>
+<p class="mt-2 text-xs text-text-secondary-light dark:text-text-secondary-dark">A brief description of your company. This will be visible on your public profile.</p>
+</div>
+</div>
+</div>
+<!-- Branding Section -->
+<div class="rounded-lg border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark shadow-soft">
+<div class="border-b border-border-light dark:border-border-dark p-6">
+<h2 class="text-lg font-bold font-heading text-text-primary-light dark:text-text-primary-dark">Branding</h2>
+</div>
+<div class="p-6">
+<label class="block text-sm font-medium text-text-primary-light dark:text-text-primary-dark mb-2">Company Logo</label>
+<div class="flex items-center gap-6">
+<div class="h-20 w-20 flex-shrink-0 rounded-lg bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDACe4gHS3wc6mqXdjslaAnfMqTK7cS16Tjqeqrqza0eMt7PDDFXf6kU8PJkm-DqANFqSzGKx7mbbS2BLY7Q71spOz0gX7AC1YCZ_bLVqfIarZ75B5yJe8Q6MXgy6cXTwGjEh2DiokrAqhg3r1Ep6Ufc9xmoTgfZ2_BZ3d-dCsS85oHuJXjj1Fpv8otZLY4H6ZzMHopWaoCOT4aM3T6OZ1J_-4PzT3k0qdRf_FjSpvgUOJQBtbOsYfVFc0C1dH0K4PuyaxZ8lYi8Kj7")'></div>
+<div class="flex-1">
+<div class="flex h-full w-full items-center justify-center rounded-lg border-2 border-dashed border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark p-4">
+<div class="text-center">
+<span class="material-symbols-outlined mx-auto text-3xl text-text-secondary-light dark:text-text-secondary-dark">upload_file</span>
+<p class="mt-1 text-sm text-text-secondary-light dark:text-text-secondary-dark"><span class="font-semibold text-primary">Click to upload</span> or drag and drop</p>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark">PNG, JPG, GIF up to 10MB</p>
+</div>
+<input class="sr-only" type="file"/>
+</div>
+</div>
+</div>
+<p class="mt-2 text-xs text-text-secondary-light dark:text-text-secondary-dark">Recommended size: 400x400px, PNG or JPG.</p>
+</div>
+</div>
+<!-- Contact Information Section -->
+<div class="rounded-lg border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark shadow-soft">
+<div class="border-b border-border-light dark:border-border-dark p-6">
+<h2 class="text-lg font-bold font-heading text-text-primary-light dark:text-text-primary-dark">Contact Information</h2>
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark mt-1">This information may be visible to candidates.</p>
+</div>
+<div class="grid grid-cols-1 gap-6 p-6 sm:grid-cols-2">
+<div>
+<label class="block text-sm font-medium text-text-primary-light dark:text-text-primary-dark mb-2" for="contact-email">Contact Email</label>
+<input class="w-full rounded-lg border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark text-sm text-text-primary-light dark:text-text-primary-dark p-3 focus:border-primary focus:ring-primary" id="contact-email" type="email" value="contact@innovate.inc"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-primary-light dark:text-text-primary-dark mb-2" for="phone-number">Phone Number</label>
+<input class="w-full rounded-lg border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark text-sm text-text-primary-light dark:text-text-primary-dark p-3 focus:border-primary focus:ring-primary" id="phone-number" type="tel" value="+1 (555) 123-4567"/>
+</div>
+<div class="sm:col-span-2">
+<label class="block text-sm font-medium text-text-primary-light dark:text-text-primary-dark mb-2" for="office-address">Office Address</label>
+<input class="w-full rounded-lg border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark text-sm text-text-primary-light dark:text-text-primary-dark p-3 focus:border-primary focus:ring-primary" id="office-address" type="text" value="123 Innovation Drive, Tech City, 12345"/>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="rounded-lg border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark px-5 py-2.5 text-sm font-semibold text-text-primary-light dark:text-text-primary-dark hover:bg-background-light dark:hover:bg-background-dark transition-colors">Cancel</button>
+<button class="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90 transition-opacity">Save Changes</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body>
+
+<!-- Include shared constants -->
+<script src="../public/js/company-constants.js"></script>
+<!-- Include API Configuration -->
+<script src="../public/js/api-config.js"></script>
+<script>
+// Company Profile - Full backend integration with all fixes
+let currentProfile = null;
+
+window.addEventListener('DOMContentLoaded', async () => {
+  // Check authentication
+  if (!requireAuth()) return;
+  if (!requireRole('company')) return;
+  
+  // FIX #1: Populate dropdowns from centralized constants
+  populateDropdowns();
+  
+  // Show loading state
+  showLoadingOverlay();
+  
+  try {
+    await loadCompanyProfile();
+  } catch (error) {
+    console.error('Failed to load company profile:', error);
+    showToast('Failed to load profile: ' + handleAPIError(error), 'error');
+  } finally {
+    hideLoadingOverlay();
+  }
+  
+  // Setup logo upload handlers
+  setupLogoUpload();
+});
+
+// FIX #1: Populate dropdowns using centralized constants
+function populateDropdowns() {
+  const industrySelect = document.getElementById('industry');
+  const companySizeSelect = document.getElementById('company-size');
+  
+  // Clear existing options
+  industrySelect.innerHTML = '';
+  companySizeSelect.innerHTML = '';
+  
+  // Populate industry options from COMPANY_CONSTANTS
+  COMPANY_CONSTANTS.INDUSTRIES.forEach(industry => {
+    const option = document.createElement('option');
+    option.value = industry;
+    option.textContent = industry;
+    industrySelect.appendChild(option);
+  });
+  
+  // Populate company size options from COMPANY_CONSTANTS
+  COMPANY_CONSTANTS.COMPANY_SIZES.forEach(size => {
+    const option = document.createElement('option');
+    option.value = size;
+    option.textContent = size;
+    companySizeSelect.appendChild(option);
+  });
+}
+
+async function loadCompanyProfile() {
+  try {
+    const response = await api.getCompanyProfile();
+    currentProfile = response.data || response;
+    
+    console.log('Company profile loaded:', currentProfile);
+    
+    // Populate form fields with real data
+    document.getElementById('company-name').value = currentProfile.company_name || '';
+    document.getElementById('industry').value = currentProfile.industry || 'Technology';
+    document.getElementById('company-size').value = currentProfile.company_size || '1-10 employees';
+    document.getElementById('website-url').value = currentProfile.website_url || '';
+    document.getElementById('about-us').value = currentProfile.description || '';
+    
+    // FIX #2: Load phone number correctly
+    document.getElementById('phone-number').value = currentProfile.phone || '';
+    
+    document.getElementById('office-address').value = currentProfile.address || '';
+    
+    // Get user email for contact email field
+    const user = api.getUser();
+    if (user && user.email) {
+      document.getElementById('contact-email').value = user.email;
+    }
+    
+    // Display existing logo if available
+    if (currentProfile.logo_url) {
+      displayLogo(currentProfile.logo_url);
+    }
+    
+  } catch (error) {
+    console.error('Load profile error:', error);
+    throw error;
+  }
+}
+
+function displayLogo(logoUrl) {
+  const logoPreview = document.querySelector('.bg-cover');
+  if (logoPreview) {
+    logoPreview.style.backgroundImage = `url('${logoUrl}')`;
+  }
+}
+
+function setupLogoUpload() {
+  const fileInput = document.querySelector('input[type="file"]');
+  const uploadArea = fileInput.closest('.flex');
+  
+  // Click to upload
+  uploadArea.addEventListener('click', (e) => {
+    if (e.target.tagName !== 'INPUT') {
+      fileInput.click();
+    }
+  });
+  
+  // File selected
+  fileInput.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      await handleLogoUpload(file);
+    }
+  });
+  
+  // Drag and drop
+  uploadArea.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadArea.classList.add('border-primary', 'bg-primary/5');
+  });
+  
+  uploadArea.addEventListener('dragleave', (e) => {
+    e.preventDefault();
+    uploadArea.classList.remove('border-primary', 'bg-primary/5');
+  });
+  
+  uploadArea.addEventListener('drop', async (e) => {
+    e.preventDefault();
+    uploadArea.classList.remove('border-primary', 'bg-primary/5');
+    
+    const file = e.dataTransfer.files[0];
+    if (file) {
+      await handleLogoUpload(file);
+    }
+  });
+}
+
+async function handleLogoUpload(file) {
+  // Validate file type
+  const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/gif'];
+  if (!allowedTypes.includes(file.type)) {
+    showToast('Only PNG, JPG, and GIF files are allowed', 'error');
+    return;
+  }
+  
+  // Validate file size (10MB)
+  const maxSize = 10 * 1024 * 1024;
+  if (file.size > maxSize) {
+    showToast('File size must be less than 10MB', 'error');
+    return;
+  }
+  
+  showLoadingOverlay('Uploading logo...');
+  
+  try {
+    const response = await api.uploadCompanyLogo(file);
+    const logoUrl = response.data?.logo_url || response.logo_url;
+    
+    console.log('Logo uploaded:', logoUrl);
+    
+    // Update preview
+    displayLogo(logoUrl);
+    
+    // Update current profile
+    currentProfile.logo_url = logoUrl;
+    
+    showToast('Logo uploaded successfully!', 'success');
+  } catch (error) {
+    console.error('Logo upload error:', error);
+    showToast('Failed to upload logo: ' + handleAPIError(error), 'error');
+  } finally {
+    hideLoadingOverlay();
+  }
+}
+
+// Handle save changes
+document.querySelector('button.bg-primary').addEventListener('click', async (e) => {
+  e.preventDefault();
+  
+  const submitBtn = e.target;
+  const originalText = submitBtn.textContent;
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Saving...';
+  
+  try {
+    // Get form values
+    const companyName = document.getElementById('company-name').value.trim();
+    const industry = document.getElementById('industry').value;
+    const companySize = document.getElementById('company-size').value;
+    const websiteUrl = document.getElementById('website-url').value.trim();
+    const description = document.getElementById('about-us').value.trim();
+    const phone = document.getElementById('phone-number').value.trim(); // FIX #2: Include phone
+    const address = document.getElementById('office-address').value.trim();
+    
+    // Validation
+    if (!companyName) {
+      showToast('Company name is required', 'error');
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+      return;
+    }
+    
+    if (!industry) {
+      showToast('Industry is required', 'error');
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+      return;
+    }
+    
+    // Prepare update data
+    const updates = {
+      company_name: companyName,
+      industry: industry,
+      company_size: companySize,
+      website_url: websiteUrl || null,
+      description: description || null,
+      phone: phone || null, // FIX #2: Save phone number
+      address: address || null
+    };
+    
+    console.log('Updating profile:', updates);
+    
+    // Send update request
+    const response = await api.updateCompanyProfile(updates);
+    
+    console.log('Profile updated:', response);
+    
+    // Update current profile
+    currentProfile = response.data || response;
+    
+    showToast('Profile updated successfully!', 'success');
+    
+    // Reload after short delay to reflect changes
+    setTimeout(() => {
+      window.location.reload();
+    }, 1500);
+    
+  } catch (error) {
+    console.error('Update profile error:', error);
+    showToast('Failed to update profile: ' + handleAPIError(error), 'error');
+    
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalText;
+  }
+});
+
+// Handle cancel
+document.querySelector('button.border').addEventListener('click', (e) => {
+  e.preventDefault();
+  if (confirm('Discard changes?')) {
+    window.location.reload();
+  }
+});
+
+// Toast notification
+function showToast(message, type = 'success') {
+  const toast = document.createElement('div');
+  const bgColor = type === 'success' ? 'bg-green-500' : 'bg-red-500';
+  const icon = type === 'success' ? 'check_circle' : 'error';
+  
+  toast.className = `fixed top-4 right-4 px-6 py-4 rounded-lg shadow-lg ${bgColor} text-white z-50 flex items-center gap-3 max-w-md`;
+  toast.innerHTML = `
+    <span class="material-symbols-outlined">${icon}</span>
+    <span>${message}</span>
+  `;
+  
+  document.body.appendChild(toast);
+  
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transition = 'opacity 0.3s';
+    setTimeout(() => {
+      if (document.body.contains(toast)) {
+        document.body.removeChild(toast);
+      }
+    }, 300);
+  }, 3000);
+}
+
+// Loading overlay
+function showLoadingOverlay(message = 'Loading...') {
+  let overlay = document.getElementById('loadingOverlay');
+  
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'loadingOverlay';
+    overlay.className = 'fixed inset-0 bg-black/50 flex items-center justify-center z-50';
+    overlay.innerHTML = `
+      <div class="bg-white dark:bg-card-dark rounded-lg p-6 flex flex-col items-center gap-4">
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+        <p class="text-text-primary-light dark:text-text-primary-dark font-medium">${message}</p>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+  } else {
+    overlay.querySelector('p').textContent = message;
+    overlay.classList.remove('hidden');
+  }
+}
+
+function hideLoadingOverlay() {
+  const overlay = document.getElementById('loadingOverlay');
+  if (overlay) {
+    overlay.classList.add('hidden');
+  }
+}
+
+// Logout handler
+document.querySelector('a[href="Company Login.html"]').addEventListener('click', async (e) => {
+  e.preventDefault();
+  try {
+    await api.logout();
+  } catch (error) {
+    console.error('Logout error:', error);
+    localStorage.removeItem('token');
+    window.location.href = 'Company Login.html';
+  }
+});
+</script>
+</html>

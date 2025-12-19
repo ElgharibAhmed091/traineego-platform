@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TraineeGo - Company Registration (Step 2)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#ff6a00",
+        "background-light": "#f8f7f5",
+        "background-dark": "#23170f",
+      },
+      fontFamily: {
+        "display": ["Inter", "sans-serif"]
+      },
+      borderRadius: {
+        "DEFAULT": "0.5rem",
+        "lg": "1rem",
+        "xl": "1.5rem",
+        "full": "9999px"
+      },
+      boxShadow: {
+        'soft': '0 4px 12px 0 rgba(0, 0, 0, 0.05)',
+      }
+    },
+  },
+}
+
+let formData = {
+    step1: {},
+    step2: {},
+    step3: {}
+};
+
+let logoPreview = null;
+
+function handleFileSelect(event) {
+    const file = event.target.files[0];
+    if (file) {
+        if (file.size > 10 * 1024 * 1024) {
+            alert('File size must be less than 10MB');
+            return;
+        }
+        
+        if (!file.type.match('image.*')) {
+            alert('Please select an image file');
+            return;
+        }
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            logoPreview = e.target.result;
+            document.getElementById('logo-preview').style.backgroundImage = `url(${e.target.result})`;
+            document.getElementById('logo-preview').classList.remove('hidden');
+            document.getElementById('upload-placeholder').classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+    }
+}
+
+function saveStep2() {
+    formData.step2 = {
+        logo: logoPreview
+    };
+    localStorage.setItem('companyRegistrationData', JSON.stringify(formData));
+    window.location.href = 'Company Registration Step 3.html';
+}
+
+function goBack() {
+    formData.step2 = {
+        logo: logoPreview
+    };
+    localStorage.setItem('companyRegistrationData', JSON.stringify(formData));
+    window.location.href = 'Company Registrations.html';
+}
+
+function skipStep() {
+    formData.step2 = {};
+    localStorage.setItem('companyRegistrationData', JSON.stringify(formData));
+    window.location.href = 'Company Registration Step 3.html';
+}
+
+window.onload = function() {
+    const saved = localStorage.getItem('companyRegistrationData');
+    if (saved) {
+        formData = JSON.parse(saved);
+        if (formData.step2 && formData.step2.logo) {
+            logoPreview = formData.step2.logo;
+            document.getElementById('logo-preview').style.backgroundImage = `url(${formData.step2.logo})`;
+            document.getElementById('logo-preview').classList.remove('hidden');
+            document.getElementById('upload-placeholder').classList.add('hidden');
+        }
+    }
+}
+</script>
+<style>
+.material-symbols-outlined {
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24
+}
+</style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark antialiased">
+<div class="relative flex min-h-screen w-full flex-col items-center justify-center p-4 sm:p-6 lg:p-8">
+<!-- Top Navigation Bar -->
+<header class="absolute top-0 left-0 right-0 z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<div class="flex h-20 items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 text-primary">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h1 class="text-xl font-bold text-slate-800 dark:text-slate-200">TraineeGo</h1>
+</div>
+<div class="flex items-center gap-9">
+<a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary" href="Company Login.html">Already have an account? <span class="font-bold text-primary">Sign In</span></a>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="w-full max-w-3xl pt-24 pb-12">
+<div class="rounded-xl border border-slate-200/80 bg-white/50 dark:border-slate-800/50 dark:bg-background-dark/50 p-6 shadow-soft backdrop-blur-sm sm:p-8 lg:p-12">
+<form onsubmit="event.preventDefault(); saveStep2();" class="flex flex-col gap-8">
+<!-- Progress Bar -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<p class="text-sm font-medium text-slate-700 dark:text-slate-300">Step 2 of 3</p>
+<p class="text-sm font-semibold text-primary">Branding</p>
+</div>
+<div class="w-full rounded-full bg-slate-200 dark:bg-slate-700">
+<div class="h-2 rounded-full bg-primary" style="width: 66%;"></div>
+</div>
+</div>
+<!-- Page Heading -->
+<div class="flex flex-col gap-2 text-center">
+<h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-[-0.033em]">Add your company logo</h2>
+<p class="text-base font-normal text-slate-500 dark:text-slate-400">Upload your logo to make your profile stand out. This will appear on internship cards and your public profile.</p>
+</div>
+<!-- Logo Upload Section -->
+<div class="flex flex-col gap-4">
+<label class="block text-sm font-medium text-slate-800 dark:text-slate-200">Company Logo <span class="text-xs text-slate-500">(Optional)</span></label>
+<div class="flex flex-col items-center gap-6 sm:flex-row">
+<!-- Logo Preview -->
+<div id="logo-preview" class="hidden h-32 w-32 flex-shrink-0 rounded-lg bg-cover bg-center border-2 border-slate-200 dark:border-slate-700"></div>
+<!-- Upload Area -->
+<label class="flex-1 cursor-pointer" for="logo-upload">
+<div id="upload-placeholder" class="flex h-48 w-full flex-col items-center justify-center rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 transition-colors hover:border-primary hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800/50 dark:hover:border-primary dark:hover:bg-slate-700/50">
+<span class="material-symbols-outlined text-5xl text-slate-400 dark:text-slate-500">cloud_upload</span>
+<p class="mt-2 text-sm font-medium text-slate-700 dark:text-slate-300"><span class="text-primary">Click to upload</span> or drag and drop</p>
+<p class="mt-1 text-xs text-slate-500 dark:text-slate-400">PNG, JPG, GIF up to 10MB</p>
+</div>
+<input accept="image/*" class="sr-only" id="logo-upload" onchange="handleFileSelect(event)" type="file"/>
+</label>
+</div>
+<div class="rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 p-4">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-blue-600 dark:text-blue-400 flex-shrink-0">info</span>
+<div>
+<p class="text-sm font-medium text-blue-900 dark:text-blue-300">Recommended specifications:</p>
+<ul class="mt-2 space-y-1 text-xs text-blue-700 dark:text-blue-400">
+<li>• Dimensions: 400x400px (square format)</li>
+<li>• Format: PNG or JPG for best quality</li>
+<li>• Maximum file size: 10MB</li>
+<li>• Use a transparent background for PNG files</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex w-full items-center justify-between pt-4">
+<button type="button" onclick="goBack()" class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary transition-colors">
+Back
+</button>
+<div class="flex items-center gap-3">
+<button type="button" onclick="skipStep()" class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary transition-colors">
+Skip for now
+</button>
+<button class="flex h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-base font-semibold text-white shadow-sm transition-all hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" type="submit">
+Continue
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</form>
+</div>
+</main>
+</div>
+</body></html>

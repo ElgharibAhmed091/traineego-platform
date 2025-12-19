@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Internship Details - TraineeGo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+</style>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#ff6a00",
+        "background-light": "#F9FAFB",
+        "background-dark": "#1A202C",
+        "card-light": "#ffffff",
+        "card-dark": "#23170f",
+        "text-primary-light": "#1A202C",
+        "text-primary-dark": "#f8f7f5",
+        "text-secondary-light": "#6B7280",
+        "text-secondary-dark": "#A0AEC0",
+        "border-light": "#E5E7EB",
+        "border-dark": "#4A5568",
+      },
+      fontFamily: {
+        "display": ["Inter", "sans-serif"],
+        "heading": ["Poppins", "sans-serif"]
+      },
+      borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem"},
+      boxShadow: {
+        'soft': '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)',
+      }
+    },
+  },
+}
+</script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full">
+<!-- Sidebar -->
+<aside class="fixed left-0 top-0 h-screen w-72 flex-shrink-0 bg-card-light dark:bg-card-dark border-r border-border-light dark:border-border-dark">
+<div class="flex h-full flex-col p-6">
+<div class="flex items-center gap-3 mb-8">
+<div class="size-10 rounded-full bg-primary flex items-center justify-center text-white font-bold text-lg">T</div>
+<div class="flex flex-col">
+<h1 class="text-text-primary-light dark:text-text-primary-dark text-lg font-bold font-heading">TraineeGo</h1>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs">Student Portal</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors" href="Student Dashboard.html">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<p class="text-sm font-medium">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors" href="My Applications Page.html">
+<span class="material-symbols-outlined text-xl">description</span>
+<p class="text-sm font-medium">My Applications</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-[#FFF4ED] text-primary" href="Browes Internships.html">
+<span class="material-symbols-outlined text-xl">search</span>
+<p class="text-sm font-semibold">Find Internships</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors" href="Student Profile.html">
+<span class="material-symbols-outlined text-xl">person</span>
+<p class="text-sm font-medium">Profile</p>
+</a>
+</nav>
+<div class="pt-4 border-t border-border-light dark:border-border-dark">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors" href="Student Login.html">
+<span class="material-symbols-outlined text-xl">logout</span>
+<p class="text-sm font-medium">Log Out</p>
+</a>
+</div>
+</div>
+</aside>
+
+<!-- Main Content -->
+<main class="flex-1 ml-72 p-10 overflow-y-auto">
+<div class="mx-auto max-w-5xl">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 mb-4">
+<a class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium hover:text-primary transition-colors" href="Student Dashboard.html">Home</a>
+<span class="text-text-secondary-light dark:text-text-secondary-dark text-sm">/</span>
+<a class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium hover:text-primary transition-colors" href="Browes Internships.html">Internships</a>
+<span class="text-text-secondary-light dark:text-text-secondary-dark text-sm">/</span>
+<span class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium">Details</span>
+</div>
+
+<!-- Back Button -->
+<button onclick="window.history.back()" class="inline-flex items-center gap-2 mb-6 px-4 py-2 text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-primary transition-colors group">
+<span class="material-symbols-outlined text-lg group-hover:-translate-x-1 transition-transform">arrow_back</span>
+<span>Back to Search</span>
+</button>
+
+<!-- Loading State -->
+<div id="loading" class="flex items-center justify-center py-20">
+<div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+</div>
+
+<!-- Error State -->
+<div id="error" class="hidden bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-6 mb-6">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-red-600 dark:text-red-400 text-2xl">error</span>
+<div>
+<h3 class="text-red-800 dark:text-red-300 font-bold mb-1">Error Loading Internship</h3>
+<p class="text-red-700 dark:text-red-400" id="error-message"></p>
+<button onclick="window.history.back()" class="mt-3 text-sm text-red-600 dark:text-red-400 hover:underline">← Go Back</button>
+</div>
+</div>
+</div>
+
+<!-- Internship Content -->
+<div id="content" class="hidden">
+<!-- Header Section -->
+<div class="bg-card-light dark:bg-card-dark rounded-xl border border-border-light dark:border-border-dark p-8 mb-6 shadow-soft">
+<div class="flex items-start gap-6">
+<!-- Company Logo -->
+<div id="company-logo" class="w-20 h-20 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center text-3xl font-bold text-gray-400">
+?
+</div>
+<div class="flex-1">
+<div class="flex items-start justify-between mb-3">
+<div>
+<h1 id="internship-title" class="text-3xl font-bold font-heading text-text-primary-light dark:text-text-primary-dark mb-2">Loading...</h1>
+<p id="company-name" class="text-lg text-text-secondary-light dark:text-text-secondary-dark">Loading...</p>
+</div>
+<div id="badges" class="flex flex-wrap gap-2"></div>
+</div>
+<div class="flex flex-wrap gap-4 text-sm text-text-secondary-light dark:text-text-secondary-dark mt-4">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base">location_on</span>
+<span id="location">Loading...</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base">schedule</span>
+<span id="duration">Loading...</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base">payments</span>
+<span id="compensation">Loading...</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+<span id="deadline">Loading...</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Tabs -->
+<div class="bg-card-light dark:bg-card-dark rounded-xl border border-border-light dark:border-border-dark shadow-soft mb-6">
+<div class="border-b border-border-light dark:border-border-dark">
+<nav class="flex gap-6 px-6">
+<button class="tab-btn active py-4 text-sm font-semibold border-b-2 border-primary text-primary" data-tab="overview">Overview</button>
+<button class="tab-btn py-4 text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-primary transition-colors" data-tab="requirements">Requirements</button>
+<button class="tab-btn py-4 text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-primary transition-colors" data-tab="company">About Company</button>
+</div>
+</div>
+
+<!-- Tab Contents -->
+<div class="p-6">
+<!-- Overview Tab -->
+<div id="tab-overview" class="tab-content">
+<h3 class="text-lg font-bold font-heading text-text-primary-light dark:text-text-primary-dark mb-4">Job Description</h3>
+<div id="description" class="text-text-secondary-light dark:text-text-secondary-dark prose prose-sm max-w-none mb-6">
+Loading...
+</div>
+
+<h3 class="text-lg font-bold font-heading text-text-primary-light dark:text-text-primary-dark mb-4">Responsibilities</h3>
+<ul id="responsibilities" class="space-y-2 text-text-secondary-light dark:text-text-secondary-dark">
+<li>Loading...</li>
+</ul>
+</div>
+
+<!-- Requirements Tab -->
+<div id="tab-requirements" class="tab-content hidden">
+<h3 class="text-lg font-bold font-heading text-text-primary-light dark:text-text-primary-dark mb-4">Required Skills</h3>
+<div id="required-skills" class="flex flex-wrap gap-2 mb-6">
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium">Loading...</span>
+</div>
+
+<h3 class="text-lg font-bold font-heading text-text-primary-light dark:text-text-primary-dark mb-4">Preferred Qualifications</h3>
+<ul id="qualifications" class="space-y-2 text-text-secondary-light dark:text-text-secondary-dark">
+<li>Loading...</li>
+</ul>
+</div>
+
+<!-- Company Tab -->
+<div id="tab-company" class="tab-content hidden">
+<h3 class="text-lg font-bold font-heading text-text-primary-light dark:text-text-primary-dark mb-4">About <span id="company-name-tab">the Company</span></h3>
+<div id="company-description" class="text-text-secondary-light dark:text-text-secondary-dark mb-6">
+Loading...
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark mb-1">Industry</p>
+<p id="company-industry" class="font-medium text-text-primary-light dark:text-text-primary-dark">Loading...</p>
+</div>
+<div>
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark mb-1">Company Size</p>
+<p id="company-size" class="font-medium text-text-primary-light dark:text-text-primary-dark">Loading...</p>
+</div>
+<div>
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark mb-1">Location</p>
+<p id="company-location" class="font-medium text-text-primary-light dark:text-text-primary-dark">Loading...</p>
+</div>
+<div>
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark mb-1">Website</p>
+<a id="company-website" href="#" target="_blank" class="font-medium text-primary hover:underline">Loading...</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Apply Button (Fixed at bottom) -->
+<div class="sticky bottom-0 bg-background-light dark:bg-background-dark border-t border-border-light dark:border-border-dark py-4 -mx-10 px-10">
+<div class="max-w-5xl mx-auto flex items-center justify-between">
+<div>
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Ready to apply?</p>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark">Make sure you meet the requirements</p>
+</div>
+<button id="apply-btn" class="flex items-center gap-2 px-8 py-3 bg-primary text-white rounded-lg font-bold hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">send</span>
+Apply Now
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+<script src="../public/js/api-config.js"></script>
+<script>
+let internshipData = null;
+
+window.addEventListener('DOMContentLoaded', async () => {
+  if (!requireAuth()) return;
+  if (!requireRole('student')) return;
+
+  // Get internship ID from URL
+  const params = new URLSearchParams(window.location.search);
+  const internshipId = params.get('id');
+
+  if (!internshipId) {
+    showError('No internship ID provided');
+    return;
+  }
+
+  await loadInternship(internshipId);
+  setupTabs();
+  setupApplyButton(internshipId);
+});
+
+async function loadInternship(id) {
+  try {
+    const response = await api.getInternshipById(id);
+    internshipData = response.data || response;
+    
+    console.log('Internship data:', internshipData);
+    
+    renderInternship(internshipData);
+    
+    document.getElementById('loading').classList.add('hidden');
+    document.getElementById('content').classList.remove('hidden');
+  } catch (error) {
+    console.error('Failed to load internship:', error);
+    showError(handleAPIError(error));
+  }
+}
+
+function renderInternship(data) {
+  const company = data.company || {};
+  
+  // Header
+  document.getElementById('internship-title').textContent = data.title;
+  document.getElementById('company-name').textContent = company.company_name || 'Company';
+  
+  // Company Logo
+  const logoEl = document.getElementById('company-logo');
+  if (company.logo_url) {
+    logoEl.style.backgroundImage = `url('${company.logo_url}')`;
+    logoEl.style.backgroundSize = 'cover';
+    logoEl.style.backgroundPosition = 'center';
+    logoEl.textContent = '';
+  } else {
+    logoEl.textContent = (company.company_name || 'C').charAt(0).toUpperCase();
+  }
+  
+  // Badges
+  const badges = [];
+  if (isNew(data.created_at)) badges.push('<span class="px-3 py-1 bg-green-100 text-green-700 dark:bg-green-900/50 dark:text-green-300 rounded-full text-xs font-semibold">New</span>');
+  if (data.internship_type === 'remote') badges.push('<span class="px-3 py-1 bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 rounded-full text-xs font-semibold flex items-center gap-1"><span class="material-symbols-outlined !text-sm">wifi</span>Remote</span>');
+  if (data.stipend_amount && data.stipend_amount > 0) badges.push('<span class="px-3 py-1 bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300 rounded-full text-xs font-semibold">Paid</span>');
+  document.getElementById('badges').innerHTML = badges.join('');
+  
+  // Details
+  document.getElementById('location').textContent = data.location || 'Not specified';
+  document.getElementById('duration').textContent = data.duration_months ? `${data.duration_months} months` : 'Flexible';
+  
+  const compensation = data.stipend_amount && data.stipend_currency
+    ? `${data.stipend_currency} ${data.stipend_amount}${data.stipend_period ? '/' + data.stipend_period : ''}`
+    : (data.stipend_amount ? 'Paid' : 'Unpaid');
+  document.getElementById('compensation').textContent = compensation;
+  
+  const deadline = data.application_deadline 
+    ? new Date(data.application_deadline).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+    : 'No deadline';
+  document.getElementById('deadline').textContent = deadline;
+  
+  // Overview Tab
+  document.getElementById('description').textContent = data.description || 'No description provided.';
+  
+  const responsibilities = data.responsibilities 
+    ? (Array.isArray(data.responsibilities) ? data.responsibilities : JSON.parse(data.responsibilities))
+    : [];
+  document.getElementById('responsibilities').innerHTML = responsibilities.length > 0
+    ? responsibilities.map(r => `<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-0.5">check_circle</span><span>${escapeHtml(r)}</span></li>`).join('')
+    : '<li class="text-text-secondary-light dark:text-text-secondary-dark italic">No responsibilities listed</li>';
+  
+  // Requirements Tab
+  let requiredSkills = data.required_skills || [];
+  
+  // Parse if it's a JSON string
+  if (typeof requiredSkills === 'string') {
+    try {
+      requiredSkills = JSON.parse(requiredSkills);
+    } catch (e) {
+      console.error('Failed to parse required_skills:', e);
+      requiredSkills = [];
+    }
+  }
+  
+  // Convert to array of strings (handle both string arrays and object arrays)
+  requiredSkills = requiredSkills.map(skill => {
+    if (typeof skill === 'string') {
+      return skill;
+    } else if (skill && typeof skill === 'object') {
+      // If it's an object, try to get skill_name or name property
+      return skill.skill_name || skill.name || String(skill);
+    }
+    return String(skill);
+  });
+  
+  document.getElementById('required-skills').innerHTML = requiredSkills.length > 0
+    ? requiredSkills.map(s => `<span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium">${escapeHtml(s)}</span>`).join('')
+    : '<span class="text-text-secondary-light dark:text-text-secondary-dark italic">No specific skills required</span>';
+  
+  let qualifications = data.preferred_qualifications || [];
+  
+  // Parse if it's a JSON string
+  if (typeof qualifications === 'string') {
+    try {
+      qualifications = JSON.parse(qualifications);
+    } catch (e) {
+      console.error('Failed to parse preferred_qualifications:', e);
+      qualifications = [];
+    }
+  }
+  
+  // Convert to array of strings
+  qualifications = qualifications.map(qual => {
+    if (typeof qual === 'string') {
+      return qual;
+    } else if (qual && typeof qual === 'object') {
+      return qual.qualification || qual.name || String(qual);
+    }
+    return String(qual);
+  });
+  
+  document.getElementById('qualifications').innerHTML = qualifications.length > 0
+    ? qualifications.map(q => `<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-0.5">star</span><span>${escapeHtml(q)}</span></li>`).join('')
+    : '<li class="text-text-secondary-light dark:text-text-secondary-dark italic">No preferred qualifications listed</li>';
+  
+  // Company Tab
+  document.getElementById('company-name-tab').textContent = company.company_name || 'the Company';
+  document.getElementById('company-description').textContent = company.description || 'No company description available.';
+  document.getElementById('company-industry').textContent = company.industry || 'Not specified';
+  document.getElementById('company-size').textContent = company.company_size || 'Not specified';
+  document.getElementById('company-location').textContent = [company.city, company.country].filter(Boolean).join(', ') || 'Not specified';
+  
+  const websiteEl = document.getElementById('company-website');
+  if (company.website_url) {
+    websiteEl.href = company.website_url;
+    websiteEl.textContent = company.website_url.replace(/^https?:\/\//, '');
+  } else {
+    websiteEl.textContent = 'Not provided';
+    websiteEl.removeAttribute('href');
+  }
+}
+
+function setupTabs() {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.dataset.tab;
+      
+      // Update buttons
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active', 'border-primary', 'text-primary', 'border-b-2');
+        b.classList.add('text-text-secondary-light', 'dark:text-text-secondary-dark');
+      });
+      btn.classList.add('active', 'border-primary', 'text-primary', 'border-b-2');
+      btn.classList.remove('text-text-secondary-light', 'dark:text-text-secondary-dark');
+      
+      // Update content
+      document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.add('hidden');
+      });
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+    });
+  });
+}
+
+function setupApplyButton(internshipId) {
+  document.getElementById('apply-btn').addEventListener('click', () => {
+    window.location.href = `Apply to Internship.html?id=${internshipId}`;
+  });
+}
+
+function showError(message) {
+  document.getElementById('loading').classList.add('hidden');
+  document.getElementById('error').classList.remove('hidden');
+  document.getElementById('error-message').textContent = message;
+}
+
+function isNew(dateString) {
+  if (!dateString) return false;
+  const date = new Date(dateString);
+  const now = new Date();
+  const daysDiff = (now - date) / (1000 * 60 * 60 * 24);
+  return daysDiff <= 7;
+}
+
+function escapeHtml(text) {
+  if (!text) return '';
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// Logout
+document.querySelector('a[href="Student Login.html"]').addEventListener('click', async (e) => {
+  e.preventDefault();
+  try {
+    await api.logout();
+  } catch (error) {
+    console.error('Logout error:', error);
+  }
+  localStorage.removeItem('authToken');
+  window.location.href = 'Student Login.html';
+});
+</script>
+</body>
+</html>

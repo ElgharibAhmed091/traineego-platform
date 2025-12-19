@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Integration Test - Application Limit</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .test-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .test-section h2 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-right: 10px;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        button.secondary {
+            background: #6c757d;
+        }
+        
+        button.secondary:hover {
+            background: #5a6268;
+        }
+        
+        button.danger {
+            background: #dc3545;
+        }
+        
+        button.danger:hover {
+            background: #c82333;
+        }
+        
+        .status {
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .status.warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+            display: block;
+        }
+        
+        .applications-list {
+            margin-top: 20px;
+        }
+        
+        .application-item {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            border: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .application-info {
+            flex: 1;
+        }
+        
+        .application-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-accepted {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status-withdrawn {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 API Integration Test</h1>
+        <p class="subtitle">Test the backend API and verify the 4 active applications limit</p>
+
+        <!-- Step 1: Authentication -->
+        <div class="test-section">
+            <h2>Step 1: Authentication</h2>
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email" id="email" value="fusionagency2025@gmail.com">
+            </div>
+            <div class="form-group">
+                <label>Password:</label>
+                <input type="password" id="password" value="TestPass123">
+            </div>
+            <button onclick="login()">Login</button>
+            <button class="secondary" onclick="registerStudent()">Register Test Student</button>
+            <button class="danger" onclick="logout()">Logout</button>
+            <div id="authStatus" class="status"></div>
+        </div>
+
+        <!-- Step 2: View Statistics -->
+        <div class="test-section">
+            <h2>Step 2: Application Statistics</h2>
+            <button onclick="loadStats()">Load Statistics</button>
+            <div class="stats-grid" id="statsGrid"></div>
+            <div id="statsStatus" class="status"></div>
+        </div>
+
+        <!-- Step 3: View Applications -->
+        <div class="test-section">
+            <h2>Step 3: My Applications</h2>
+            <button onclick="loadApplications()">Load My Applications</button>
+            <div class="applications-list" id="applicationsList"></div>
+            <div id="applicationsStatus" class="status"></div>
+        </div>
+
+        <!-- Step 4: Test Application Limit -->
+        <div class="test-section">
+            <h2>Step 4: Test 4 Applications Limit</h2>
+            <p style="margin-bottom: 15px; color: #666;">
+                This will attempt to create multiple applications to test the business rule.
+            </p>
+            <button onclick="testApplicationLimit()">🚀 Run Application Limit Test</button>
+            <div id="testStatus" class="status"></div>
+        </div>
+    </div>
+
+    <!-- Include API Configuration -->
+    <script src="public/js/api-config.js"></script>
+
+    <script>
+        // Helper function to show status messages
+        function showStatus(elementId, message, type = 'success') {
+            const element = document.getElementById(elementId);
+            element.innerHTML = message;
+            element.className = `status ${type}`;
+        }
+
+        // Login
+        async function login() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const response = await api.login(email, password);
+                console.log('Login response:', response);
+                const userEmail = response?.data?.user?.email || response?.user?.email || email;
+                showStatus('authStatus', `✅ Login successful! Welcome ${userEmail}`, 'success');
+            } catch (error) {
+                console.error('Login error:', error);
+                const message = error.message || 'Login failed';
+                showStatus('authStatus', `❌ ${message}`, 'error');
+            }
+        }
+
+        // Register Student
+        async function registerStudent() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const response = await api.registerStudent({
+                    email,
+                    password,
+                    first_name: 'Test',
+                    last_name: 'Student',
+                    university: 'Test University',
+                    major: 'Computer Science',
+                    graduation_year: 2025
+                });
+                console.log('Registration response:', response);
+                const userEmail = response?.data?.user?.email || response?.user?.email || email;
+                showStatus('authStatus', `✅ Registration successful! Welcome ${userEmail}`, 'success');
+            } catch (error) {
+                console.error('Registration error:', error);
+                const message = error.message || 'Registration failed';
+                showStatus('authStatus', `❌ ${message}`, 'error');
+            }
+        }
+
+        // Logout
+        async function logout() {
+            await api.logout();
+            showStatus('authStatus', '✅ Logged out successfully', 'success');
+            document.getElementById('statsGrid').innerHTML = '';
+            document.getElementById('applicationsList').innerHTML = '';
+        }
+
+        // Load Statistics
+        async function loadStats() {
+            if (!requireAuth()) return;
+
+            try {
+                const response = await api.getApplicationStats();
+                const stats = response.data || response.message;
+                
+                const statsGrid = document.getElementById('statsGrid');
+                statsGrid.innerHTML = `
+                    <div class="stat-card">
+                        <div class="stat-value">${stats.total || 0}</div>
+                        <div class="stat-label">Total Applications</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${stats.pending || 0}</div>
+                        <div class="stat-label">Pending</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${stats.accepted || 0}</div>
+                        <div class="stat-label">Accepted</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${stats.rejected || 0}</div>
+                        <div class="stat-label">Rejected</div>
+                    </div>
+                `;
+                
+                showStatus('statsStatus', '✅ Statistics loaded successfully', 'success');
+            } catch (error) {
+                const message = handleAPIError(error, 'Failed to load statistics');
+                showStatus('statsStatus', `❌ ${message}`, 'error');
+            }
+        }
+
+        // Load Applications
+        async function loadApplications() {
+            if (!requireAuth()) return;
+
+            try {
+                const response = await api.getMyApplications();
+                const applications = response.data || response.message;
+                
+                const list = document.getElementById('applicationsList');
+                
+                if (!applications || applications.length === 0) {
+                    list.innerHTML = '<p style="padding: 15px; color: #666;">No applications yet.</p>';
+                } else {
+                    list.innerHTML = applications.map(app => `
+                        <div class="application-item">
+                            <div class="application-info">
+                                <strong>Application #${app.id.slice(0, 8)}</strong>
+                                <div class="application-status status-${app.status}">${app.status.toUpperCase()}</div>
+                            </div>
+                            <div>
+                                ${app.status === 'pending' || app.status === 'under_review' ? 
+                                    `<button class="danger" onclick="withdrawApplication('${app.id}')">Withdraw</button>` : 
+                                    ''}
+                            </div>
+                        </div>
+                    `).join('');
+                }
+                
+                showStatus('applicationsStatus', `✅ Loaded ${applications.length} applications`, 'success');
+            } catch (error) {
+                const message = handleAPIError(error, 'Failed to load applications');
+                showStatus('applicationsStatus', `❌ ${message}`, 'error');
+            }
+        }
+
+        // Withdraw Application
+        async function withdrawApplication(applicationId) {
+            if (!confirm('Are you sure you want to withdraw this application?')) return;
+
+            try {
+                await api.withdrawApplication(applicationId);
+                showStatus('applicationsStatus', '✅ Application withdrawn successfully', 'success');
+                loadApplications();
+                loadStats();
+            } catch (error) {
+                const message = handleAPIError(error, 'Failed to withdraw application');
+                showStatus('applicationsStatus', `❌ ${message}`, 'error');
+            }
+        }
+
+        // Test Application Limit
+        async function testApplicationLimit() {
+            if (!requireAuth()) return;
+
+            const testStatus = document.getElementById('testStatus');
+            testStatus.className = 'status';
+            testStatus.innerHTML = '<div style="text-align: center;"><div class="loading"></div> Running test...</div>';
+
+            let testLog = '<h3>Test Results:</h3><ul style="margin-left: 20px; margin-top: 10px;">';
+
+            try {
+                // First, get or create some test internships
+                testLog += '<li>📋 Fetching available internships...</li>';
+                const internshipsResponse = await api.getInternships({ limit: 5 });
+                const internships = internshipsResponse.message?.internships || internshipsResponse.data || [];
+
+                if (internships.length === 0) {
+                    testLog += '<li>⚠️ No internships available. Please create some internships first.</li></ul>';
+                    showStatus('testStatus', testLog, 'warning');
+                    return;
+                }
+
+                testLog += `<li>✅ Found ${internships.length} internships</li>`;
+
+                // Get current applications
+                const currentApps = await api.getMyApplications();
+                const existingApps = currentApps.data || currentApps.message || [];
+                const activeApps = existingApps.filter(app => 
+                    app.status === 'pending' || app.status === 'under_review'
+                );
+
+                testLog += `<li>📊 Current active applications: ${activeApps.length}/4</li>`;
+
+                // Try to create applications up to the limit
+                let applicationsCreated = 0;
+                let limitReached = false;
+
+                for (let i = 0; i < 5 && i < internships.length; i++) {
+                    try {
+                        await api.createApplication({
+                            internship_id: internships[i].id,
+                            cover_letter: `Test application ${i + 1} - Testing the 4 active applications limit`,
+                            status: 'pending'
+                        });
+                        applicationsCreated++;
+                        testLog += `<li>✅ Application ${activeApps.length + applicationsCreated}/4 created successfully</li>`;
+                    } catch (error) {
+                        if (error.status === 409) {
+                            limitReached = true;
+                            testLog += `<li>🎯 <strong>Application ${activeApps.length + applicationsCreated + 1} rejected with 409 error</strong></li>`;
+                            testLog += `<li>✅ <strong>BUSINESS RULE WORKING: ${error.message}</strong></li>`;
+                            break;
+                        } else {
+                            testLog += `<li>❌ Error creating application: ${error.message}</li>`;
+                        }
+                    }
+                }
+
+                testLog += '</ul><hr style="margin: 15px 0;">';
+                testLog += '<h3>Summary:</h3><ul style="margin-left: 20px; margin-top: 10px;">';
+                testLog += `<li>Applications created in this test: ${applicationsCreated}</li>`;
+                testLog += `<li>Total active applications: ${activeApps.length + applicationsCreated}/4</li>`;
+                testLog += `<li>Limit enforced: ${limitReached ? '✅ YES' : '⚠️ Not reached yet'}</li>`;
+                testLog += '</ul>';
+
+                showStatus('testStatus', testLog, limitReached ? 'success' : 'warning');
+
+                // Refresh data
+                await loadStats();
+                await loadApplications();
+
+            } catch (error) {
+                testLog += `<li>❌ Test failed: ${error.message}</li></ul>`;
+                showStatus('testStatus', testLog, 'error');
+            }
+        }
+    </script>
+</body>
+</html>

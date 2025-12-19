@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Edit Internship - TraineeGo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff6a00",
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#1A202C",
+                        "card-light": "#ffffff",
+                        "card-dark": "#23170f",
+                        "text-primary-light": "#1A202C",
+                        "text-primary-dark": "#f8f7f5",
+                        "text-secondary-light": "#6B7280",
+                        "text-secondary-dark": "#A0AEC0",
+                        "border-light": "#E5E7EB",
+                        "border-dark": "#4A5568",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "heading": ["Poppins", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+                    boxShadow: {
+                        'soft': '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)',
+                    }
+                },
+            },
+        }
+    </script>
+<script src="../public/js/api-config.js"></script>
+<script>
+let internshipId = null;
+let currentInternship = null;
+let requiredSkills = [];
+
+// Load internship data on page load
+window.addEventListener('DOMContentLoaded', async () => {
+  // Check authentication
+  if (!requireAuth()) return;
+  if (!requireRole('company')) return;
+  
+  // Get internship ID from URL
+  const urlParams = new URLSearchParams(window.location.search);
+  internshipId = urlParams.get('id');
+  
+  if (!internshipId) {
+    alert('No internship ID provided');
+    window.location.href = 'My Internships Pages.html';
+    return;
+  }
+  
+  // Load internship data
+  await loadInternshipData();
+  
+  // Setup skill input
+  setupSkillInput();
+});
+
+async function loadInternshipData() {
+  try {
+    const response = await api.getInternshipById(internshipId);
+    currentInternship = response.data || response;
+    
+    console.log('Loaded internship:', currentInternship);
+    
+    // Populate form fields
+    const titleInput = document.querySelector('input[placeholder="Internship Title"]');
+    if (titleInput) titleInput.value = currentInternship.title || '';
+    
+    const deptInput = document.querySelector('input[placeholder="Engineering"]');
+    if (deptInput) deptInput.value = currentInternship.department || '';
+    
+    const locationInput = document.querySelector('input[placeholder="New York, NY"]');
+    if (locationInput) locationInput.value = currentInternship.location || '';
+    
+    // Set internship type
+    const typeSelect = document.querySelector('select');
+    if (typeSelect) {
+      const typeValue = currentInternship.internship_type || 'on-site';
+      // Map database value to display value
+      if (typeValue === 'on-site') {
+        typeSelect.value = 'On-site';
+      } else if (typeValue === 'remote') {
+        typeSelect.value = 'Remote';
+      } else if (typeValue === 'hybrid') {
+        typeSelect.value = 'Hybrid';
+      }
+    }
+    
+    // Set duration
+    const durationMonths = currentInternship.duration_months || 3;
+    const durationInput = document.querySelector('input[value="3 Months"]');
+    if (durationInput) durationInput.value = `${durationMonths} Months`;
+    
+    // Set compensation
+    const compensation = currentInternship.stipend_amount 
+      ? `$${currentInternship.stipend_amount}/month`
+      : '';
+    const compensationInput = document.querySelector('input[value="$3000/month"]');
+    if (compensationInput) compensationInput.value = compensation;
+    
+    // Set deadline
+    if (currentInternship.application_deadline) {
+      const deadlineDate = new Date(currentInternship.application_deadline);
+      const formattedDate = deadlineDate.toISOString().split('T')[0];
+      const deadlineInput = document.querySelector('input[type="date"]');
+      if (deadlineInput) deadlineInput.value = formattedDate;
+    }
+    
+    // Set description
+    const descTextarea = document.querySelector('textarea[rows="5"]');
+    if (descTextarea) descTextarea.value = currentInternship.description || '';
+    
+    // Set preferred qualifications (requirements)
+    const textareas = document.querySelectorAll('textarea');
+    if (textareas[1]) {
+      textareas[1].value = currentInternship.requirements || '';
+    }
+    
+    // Load skills - handle different possible data structures
+    console.log('Loading skills from:', currentInternship.required_skills);
+    
+    if (currentInternship.required_skills && Array.isArray(currentInternship.required_skills) && currentInternship.required_skills.length > 0) {
+      currentInternship.required_skills.forEach(skillObj => {
+        // Handle nested structure: {skill: {name: "..."}}
+        let skillName = null;
+        
+        if (skillObj.skill && skillObj.skill.name) {
+          skillName = skillObj.skill.name;
+        } else if (skillObj.name) {
+          skillName = skillObj.name;
+        } else if (typeof skillObj === 'string') {
+          skillName = skillObj;
+        }
+        
+        if (skillName) {
+          console.log('Adding skill:', skillName);
+          addSkill(skillName);
+        }
+      });
+    } else {
+      console.log('No skills found for this internship');
+    }
+    
+  } catch (error) {
+    console.error('Failed to load internship:', error);
+    alert('Failed to load internship data: ' + handleAPIError(error));
+    window.location.href = 'My Internships Pages.html';
+  }
+}
+
+function setupSkillInput() {
+  const skillInput = document.querySelector('input[placeholder="Add a skill..."]');
+  
+  // Handle Enter key to add skills
+  skillInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const skill = this.value.trim();
+      if (skill && !requiredSkills.includes(skill)) {
+        addSkill(skill);
+        this.value = '';
+      }
+    }
+  });
+  
+  // Remove pre-existing demo skills
+  const skillsContainer = skillInput.parentElement;
+  const existingSkills = skillsContainer.querySelectorAll('span.flex.items-center');
+  existingSkills.forEach(span => span.remove());
+}
+
+function addSkill(skill) {
+  if (requiredSkills.includes(skill)) return;
+  
+  requiredSkills.push(skill);
+  
+  const skillInput = document.querySelector('input[placeholder="Add a skill..."]');
+  const skillsContainer = skillInput.parentElement;
+  
+  const skillTag = document.createElement('span');
+  skillTag.className = 'flex items-center gap-1.5 bg-primary/20 text-primary rounded-full px-3 py-1 text-sm font-medium';
+  skillTag.innerHTML = `
+    ${escapeHtml(skill)}
+    <button class="text-primary/70 hover:text-primary" type="button">×</button>
+  `;
+  
+  // Add remove handler
+  skillTag.querySelector('button').addEventListener('click', function() {
+    requiredSkills = requiredSkills.filter(s => s !== skill);
+    skillTag.remove();
+  });
+  
+  skillsContainer.insertBefore(skillTag, skillInput);
+}
+
+async function handleSaveChanges(event) {
+  event.preventDefault();
+  
+  const submitBtn = event.target.querySelector('button[type="submit"]');
+  const originalText = submitBtn.querySelector('span').textContent;
+  submitBtn.disabled = true;
+  submitBtn.querySelector('span').textContent = 'Saving...';
+  
+  try {
+    // Get form values
+    const title = document.querySelector('input[placeholder="Internship Title"]').value.trim();
+    const department = document.querySelector('input[placeholder="Engineering"]').value.trim();
+    const location = document.querySelector('input[placeholder="New York, NY"]').value.trim();
+    const typeValue = document.querySelector('select').value.toLowerCase();
+    const duration = document.querySelector('input[value*="Months"]').value.trim();
+    const compensation = document.querySelector('input[value*="$"]').value.trim();
+    const deadline = document.querySelector('input[type="date"]').value;
+    const description = document.querySelector('textarea[rows="5"]').value.trim();
+    const textareas = document.querySelectorAll('textarea');
+    const requirements = textareas[1] ? textareas[1].value.trim() : '';
+    
+    // Validation
+    if (!title || !location || !description) {
+      alert('Please fill in all required fields (Title, Location, Description)');
+      submitBtn.disabled = false;
+      submitBtn.querySelector('span').textContent = originalText;
+      return;
+    }
+    
+    // Parse duration
+    const durationMatch = duration.match(/(\d+)/);
+    const durationMonths = durationMatch ? parseInt(durationMatch[1]) : null;
+    
+    // Map internship type
+    let internshipType;
+    if (typeValue === 'onsite' || typeValue === 'on-site') {
+      internshipType = 'on-site';
+    } else if (typeValue === 'remote') {
+      internshipType = 'remote';
+    } else if (typeValue === 'hybrid') {
+      internshipType = 'hybrid';
+    } else {
+      internshipType = 'on-site';
+    }
+    
+    // Parse compensation
+    let stipendAmount = null;
+    if (compensation) {
+      const amountMatch = compensation.match(/[\d,]+/);
+      if (amountMatch) {
+        stipendAmount = parseFloat(amountMatch[0].replace(/,/g, ''));
+      }
+    }
+    
+    // Prepare update data
+    const updateData = {
+      title: title,
+      description: description,
+      requirements: requirements || null,
+      location: location,
+      internship_type: internshipType,
+      duration_months: durationMonths,
+      stipend_amount: stipendAmount,
+      application_deadline: deadline || null,
+      skills: requiredSkills // Add skills array
+    };
+    
+    console.log('Updating internship:', updateData);
+    
+    // Submit update to backend
+    const response = await api.updateInternship(internshipId, updateData);
+    console.log('Internship updated:', response);
+    
+    // Show success modal
+    document.getElementById('successModal').classList.remove('hidden');
+    
+    // Auto redirect after 1.5 seconds
+    setTimeout(() => {
+      closeModalAndRedirect();
+    }, 1500);
+    
+  } catch (error) {
+    console.error('Failed to update internship:', error);
+    
+    let errorMsg = 'Failed to update internship. Please try again.';
+    if (error.data && error.data.error && error.data.error.details) {
+      const validationErrors = error.data.error.details;
+      errorMsg = 'Validation errors:\n\n' + validationErrors.map(err => 
+        `• ${err.field}: ${err.message}`
+      ).join('\n');
+    } else if (error.message) {
+      errorMsg = error.message;
+    }
+    
+    alert('❌ ' + errorMsg);
+    
+    submitBtn.disabled = false;
+    submitBtn.querySelector('span').textContent = originalText;
+  }
+}
+
+function closeModalAndRedirect() {
+  document.getElementById('successModal').classList.add('hidden');
+  window.location.href = 'My Internships Pages.html';
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// Logout handler
+document.querySelector('a[href="Company Login.html"]').addEventListener('click', async (e) => {
+  e.preventDefault();
+  try {
+    await api.logout();
+  } catch (error) {
+    console.error('Logout error:', error);
+  }
+});
+</script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-screen w-72 flex-shrink-0 bg-card-light dark:bg-card-dark border-r border-border-light dark:border-border-dark">
+<div class="flex h-full flex-col p-6">
+<!-- Logo -->
+<div class="flex items-center gap-3 mb-8">
+<div class="size-10 rounded-full bg-primary flex items-center justify-center text-white font-bold text-lg">T</div>
+<div class="flex flex-col">
+<h1 class="text-text-primary-light dark:text-text-primary-dark text-lg font-bold font-heading leading-tight">TraineeGo</h1>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs font-normal leading-tight">Company Portal</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="Company Dashboard.html">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<p class="text-sm font-medium">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-[#FFF4ED] text-primary" href="My Internships Pages.html">
+<span class="material-symbols-outlined text-xl">work</span>
+<p class="text-sm font-semibold">Internships</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="Applications Management.html">
+<span class="material-symbols-outlined text-xl">group</span>
+<p class="text-sm font-medium">Applicants</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="Company Profile Page.html">
+<span class="material-symbols-outlined text-xl">business</span>
+<p class="text-sm font-medium">Profile</p>
+</a>
+</nav>
+<!-- Logout at Bottom -->
+<div class="pt-4 border-t border-border-light dark:border-border-dark">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="Company Login.html">
+<span class="material-symbols-outlined text-xl">logout</span>
+<p class="text-sm font-medium">Log Out</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-72 p-10 overflow-y-auto">
+<div class="mx-auto max-w-4xl">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 mb-6">
+<a class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium leading-normal hover:text-primary" href="#">Dashboard</a>
+<span class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium leading-normal">/</span>
+<a class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium leading-normal hover:text-primary" href="#">Internships</a>
+<span class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium leading-normal">/</span>
+<span class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium leading-normal">Edit Internship</span>
+</div>
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between gap-3 mb-8">
+<div class="flex flex-col gap-2">
+<p class="text-text-primary-light dark:text-text-primary-dark text-[32px] font-bold font-heading leading-tight tracking-tight">Edit Internship</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-base font-normal leading-normal">Update your internship details and save your changes.</p>
+</div>
+</div>
+<!-- Form Card -->
+<div class="bg-card-light dark:bg-card-dark rounded-xl border border-border-light dark:border-border-dark p-8 shadow-soft">
+<form class="grid grid-cols-1 md:grid-cols-2 gap-6" onsubmit="handleSaveChanges(event)">
+<!-- Internship Title -->
+<div class="md:col-span-2">
+<label class="flex flex-col w-full">
+<p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium leading-normal pb-2">Internship Title</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-primary-light dark:text-text-primary-dark focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-transparent focus:border-primary/50 h-12 placeholder:text-text-secondary-light placeholder:dark:text-text-secondary-dark px-4 text-base font-normal leading-normal" placeholder="Internship Title"/>
+</label>
+</div>
+<!-- Department -->
+<div>
+<label class="flex flex-col w-full">
+<p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium leading-normal pb-2">Department</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-primary-light dark:text-text-primary-dark focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-transparent focus:border-primary/50 h-12 placeholder:text-text-secondary-light placeholder:dark:text-text-secondary-dark px-4 text-base font-normal leading-normal" placeholder="Engineering"/>
+</label>
+</div>
+<!-- Location -->
+<div>
+<label class="flex flex-col w-full">
+<p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium leading-normal pb-2">Location</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-primary-light dark:text-text-primary-dark focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-transparent focus:border-primary/50 h-12 placeholder:text-text-secondary-light placeholder:dark:text-text-secondary-dark px-4 text-base font-normal leading-normal" placeholder="New York, NY"/>
+</label>
+</div>
+<!-- Internship Type -->
+<div>
+<label class="flex flex-col w-full">
+<p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium leading-normal pb-2">Internship Type</p>
+<select class="form-select flex w-full min-w-0 flex-1 overflow-hidden rounded-lg text-text-primary-light dark:text-text-primary-dark focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-transparent focus:border-primary/50 h-12 px-4 text-base font-normal leading-normal">
+<option>On-site</option>
+<option>Remote</option>
+<option>Hybrid</option>
+</select>
+</label>
+</div>
+<!-- Duration -->
+<div>
+<label class="flex flex-col w-full">
+<p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium leading-normal pb-2">Duration</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-primary-light dark:text-text-primary-dark focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-transparent focus:border-primary/50 h-12 placeholder:text-text-secondary-light placeholder:dark:text-text-secondary-dark px-4 text-base font-normal leading-normal" value="3 Months"/>
+</label>
+</div>
+<!-- Compensation -->
+<div>
+<label class="flex flex-col w-full">
+<p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium leading-normal pb-2">Compensation</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-primary-light dark:text-text-primary-dark focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-transparent focus:border-primary/50 h-12 placeholder:text-text-secondary-light placeholder:dark:text-text-secondary-dark px-4 text-base font-normal leading-normal" value="$3000/month"/>
+</label>
+</div>
+<!-- Application Deadline -->
+<div>
+<label class="flex flex-col w-full">
+<p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium leading-normal pb-2">Application Deadline</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-primary-light dark:text-text-primary-dark focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-transparent focus:border-primary/50 h-12 placeholder:text-text-secondary-light placeholder:dark:text-text-secondary-dark px-4 text-base font-normal leading-normal" type="date"/>
+</label>
+</div>
+<!-- Required Skills -->
+<div class="md:col-span-2">
+<label class="flex flex-col w-full">
+<p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium leading-normal pb-2">Required Skills</p>
+<div class="flex flex-wrap items-center gap-2 p-2 min-h-12 w-full rounded-lg border border-border-light dark:border-border-dark bg-transparent">
+<input class="flex-1 min-w-24 bg-transparent outline-none text-text-primary-light dark:text-text-primary-dark placeholder:text-text-secondary-light placeholder:dark:text-text-secondary-dark text-base" placeholder="Add a skill..."/>
+</div>
+</label>
+</div>
+<!-- Internship Description -->
+<div class="md:col-span-2">
+<label class="flex flex-col w-full">
+<p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium leading-normal pb-2">Internship Description</p>
+<textarea class="form-textarea w-full min-w-0 flex-1 resize-y overflow-hidden rounded-lg text-text-primary-light dark:text-text-primary-dark focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-transparent focus:border-primary/50 h-32 placeholder:text-text-secondary-light placeholder:dark:text-text-secondary-dark p-4 text-base font-normal leading-normal" rows="5"></textarea>
+</label>
+</div>
+<!-- Preferred Qualifications -->
+<div class="md:col-span-2">
+<label class="flex flex-col w-full">
+<p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium leading-normal pb-2">Preferred Qualifications</p>
+<textarea class="form-textarea w-full min-w-0 flex-1 resize-y overflow-hidden rounded-lg text-text-primary-light dark:text-text-primary-dark focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-transparent focus:border-primary/50 h-32 placeholder:text-text-secondary-light placeholder:dark:text-text-secondary-dark p-4 text-base font-normal leading-normal" rows="5"></textarea>
+</label>
+</div>
+<!-- Action Buttons -->
+<div class="md:col-span-2 flex justify-end gap-4 mt-4">
+<button class="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-transparent text-text-primary-light dark:text-text-primary-dark text-sm font-bold leading-normal tracking-[0.015em] border border-border-light dark:border-border-dark hover:bg-background-light dark:hover:bg-background-dark transition-colors duration-150" type="button" onclick="window.location.href='My Internships Pages.html'">
+<span class="truncate">Cancel</span>
+</button>
+<button class="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:opacity-90 transition-opacity duration-200" type="submit">
+<span class="truncate">Save Changes</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+</main>
+</div>
+
+<!-- Success Modal -->
+<div id="successModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+<div class="bg-card-light dark:bg-card-dark rounded-xl shadow-lg max-w-md w-full mx-4 overflow-hidden">
+<div class="p-6">
+<div class="flex flex-col items-center text-center gap-4">
+<div class="size-16 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-green-600 dark:text-green-400" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<h3 class="text-xl font-bold font-heading text-text-primary-light dark:text-text-primary-dark mb-2">Success!</h3>
+<p class="text-text-secondary-light dark:text-text-secondary-dark">Your internship has been successfully updated.</p>
+</div>
+</div>
+</div>
+<div class="border-t border-border-light dark:border-border-dark p-4">
+<button onclick="closeModalAndRedirect()" class="w-full flex items-center justify-center rounded-lg h-12 px-6 bg-primary text-white text-sm font-bold hover:opacity-90 transition-opacity duration-200">
+<span class="truncate">Continue</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

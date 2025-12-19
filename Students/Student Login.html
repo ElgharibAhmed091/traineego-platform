@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TraineeGo - Student Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Poppins:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24;
+            font-size: 20px;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#ff6a00",
+              "background-light": "#f8f7f5",
+              "background-dark": "#23170f",
+              "text-headings": "#1F2937",
+              "text-body": "#6B7280",
+              "border-light": "#E0E0E0",
+            },
+            fontFamily: {
+              "display": ["Inter"],
+              "heading": ["Poppins"],
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "0.625rem", "xl": "0.75rem", "full": "9999px"},
+            boxShadow: {
+                'soft': '0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05)',
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="flex flex-1">
+<div class="flex w-full flex-col lg:flex-row">
+<!-- Left Pane -->
+<div class="relative hidden w-full flex-col items-center justify-center gap-6 bg-primary/10 p-8 lg:flex lg:w-1/2 dark:bg-background-dark">
+<div class="absolute top-8 left-8 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-4xl">work</span>
+<span class="text-2xl font-bold font-heading text-text-headings dark:text-background-light">TraineeGo</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<img alt="An illustration of students collaborating and achieving career goals, with charts and graphs in the background." class="w-full max-w-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDjCHaUKGO-KUCzhWg2OHp1rt0tKbJjds1KTotRhYvjw4mWPGYqZGf0Puk72PL_E8N9tpoMg8O_1MMOiTSo7aaSGeeXwWq6BisZv0Uf9grxyffJdf74Il-i16MOdiw75hH_n-HLJffyoG8QpQOltgAFe2Ym0fecT9n7oRmPRaCBB5WFMEufpJhwebqdN24cFT_EqC2qKGwn7kZXYKIEbFD5fc528SntO1FKMcFOoHTxUYKok5pScEaiZVVtFHjb77BVQLjVt06bMCh"/>
+<h2 class="mt-8 text-3xl font-bold font-heading text-text-headings dark:text-background-light">Your career journey starts here.</h2>
+<p class="mt-2 max-w-sm text-text-body dark:text-gray-300">Find your next internship and kickstart your professional life with TraineeGo.</p>
+</div>
+</div>
+<!-- Right Pane -->
+<div class="flex w-full flex-1 items-center justify-center bg-background-light p-4 sm:p-8 lg:w-1/2 dark:bg-black/20">
+<div class="flex w-full max-w-md flex-col items-center justify-center">
+<div class="mb-8 flex items-center gap-3 lg:hidden">
+<span class="material-symbols-outlined text-primary text-3xl">work</span>
+<span class="text-xl font-bold font-heading text-text-headings dark:text-background-light">TraineeGo</span>
+</div>
+<div class="w-full rounded-lg bg-white p-6 shadow-soft sm:p-10 dark:bg-background-dark dark:border dark:border-white/10">
+<div class="text-center sm:text-left">
+<h1 class="text-text-headings dark:text-background-light text-2xl font-bold font-heading tracking-tight sm:text-3xl">Log In</h1>
+<p class="text-text-body dark:text-gray-300 mt-2 text-base">Welcome back! Please enter your details.</p>
+</div>
+
+<!-- Error Message Display -->
+<div id="errorMessage" class="hidden mt-4 p-4 bg-red-50 border border-red-200 rounded-lg">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-red-600">error</span>
+<p class="text-sm text-red-700" id="errorText"></p>
+</div>
+</div>
+
+<!-- Login Form -->
+<form id="loginForm" class="mt-8 flex flex-col gap-6">
+<label class="flex flex-col">
+<p class="text-text-headings dark:text-background-light text-sm font-medium leading-normal pb-2">Email Address</p>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-text-body">mail</span>
+<input id="email" name="email" class="form-input w-full rounded-lg text-text-headings dark:text-background-light focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-white/20 bg-white dark:bg-transparent h-12 placeholder:text-text-body/70 pl-10 pr-4 py-3 text-base font-normal disabled:opacity-50 disabled:cursor-not-allowed" placeholder="Enter your email" type="email" required/>
+</div>
+</label>
+<div class="flex flex-col">
+<div class="flex items-center justify-between pb-2">
+<p class="text-text-headings dark:text-background-light text-sm font-medium leading-normal">Password</p>
+<a class="text-sm font-medium text-primary hover:underline" href="../Shared Screens/Forgot Password Page.html">Forgot Password?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-text-body">lock</span>
+<input id="password" name="password" class="form-input w-full rounded-lg text-text-headings dark:text-background-light focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-white/20 bg-white dark:bg-transparent h-12 placeholder:text-text-body/70 pl-10 pr-10 py-3 text-base font-normal disabled:opacity-50 disabled:cursor-not-allowed" placeholder="Enter your password" type="password" required/>
+<button type="button" id="togglePassword" aria-label="Show password" class="absolute right-3 top-1/2 -translate-y-1/2 text-text-body hover:text-text-headings transition-colors disabled:opacity-50">
+<span class="material-symbols-outlined text-xl">visibility</span>
+</button>
+</div>
+</div>
+<button type="submit" id="loginButton" class="flex h-12 w-full items-center justify-center rounded-lg bg-primary px-4 text-base font-semibold text-white transition-colors hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 dark:focus:ring-offset-background-dark disabled:opacity-50 disabled:cursor-not-allowed">
+<span id="loginButtonText">Log In</span>
+<span id="loginButtonSpinner" class="hidden ml-2">
+<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+<path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+</svg>
+</span>
+</button>
+</form>
+<div class="mt-8 text-center">
+<p class="text-sm text-text-body dark:text-gray-300">New to TraineeGo? <a class="font-semibold text-primary hover:underline" href="Student Registration.html">Create an account</a></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+
+<!-- Include API Configuration -->
+<script src="../public/js/api-config.js"></script>
+<script>
+// Password visibility toggle
+document.getElementById('togglePassword').addEventListener('click', function() {
+  const passwordInput = document.getElementById('password');
+  const icon = this.querySelector('.material-symbols-outlined');
+  
+  if (passwordInput.type === 'password') {
+    passwordInput.type = 'text';
+    icon.textContent = 'visibility_off';
+  } else {
+    passwordInput.type = 'password';
+    icon.textContent = 'visibility';
+  }
+});
+
+// Login form handler
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const errorMessage = document.getElementById('errorMessage');
+  const errorText = document.getElementById('errorText');
+  const loginButton = document.getElementById('loginButton');
+  const loginButtonText = document.getElementById('loginButtonText');
+  const loginButtonSpinner = document.getElementById('loginButtonSpinner');
+  
+  // Hide previous errors
+  errorMessage.classList.add('hidden');
+  
+  // Disable button and show spinner
+  loginButton.disabled = true;
+  loginButtonText.textContent = 'Logging in...';
+  loginButtonSpinner.classList.remove('hidden');
+  
+  // Disable form inputs
+  document.getElementById('email').disabled = true;
+  document.getElementById('password').disabled = true;
+  document.getElementById('togglePassword').disabled = true;
+  
+  try {
+    // Call login API
+    const response = await api.login(email, password);
+    
+    console.log('=== LOGIN RESPONSE ===');
+    console.log('Full response:', response);
+    console.log('Response.data:', response.data);
+    console.log('Response.user:', response.user);
+    
+    // Check if user is a student
+    const user = response.data?.user || response.user;
+    console.log('Extracted user:', user);
+    
+    if (user && user.role !== 'student') {
+      throw new Error('This login page is for students only. Please use the company login page.');
+    }
+    
+    // Log what's in localStorage after login
+    console.log('=== AFTER LOGIN ===');
+    console.log('Token in localStorage:', localStorage.getItem('authToken'));
+    console.log('User in localStorage:', localStorage.getItem('user'));
+    console.log('Parsed user:', api.getUser());
+    
+    // Success - redirect to dashboard
+    window.location.href = 'Student Dashboard.html';
+    
+  } catch (error) {
+    console.error('Login error:', error);
+    
+    // Show error message
+    const message = handleAPIError(error, 'Login failed. Please check your credentials and try again.');
+    errorText.textContent = message;
+    errorMessage.classList.remove('hidden');
+    
+    // Re-enable button
+    loginButton.disabled = false;
+    loginButtonText.textContent = 'Log In';
+    loginButtonSpinner.classList.add('hidden');
+    
+    // Re-enable form inputs
+    document.getElementById('email').disabled = false;
+    document.getElementById('password').disabled = false;
+    document.getElementById('togglePassword').disabled = false;
+  }
+});
+
+// Auto-fill test credentials in development (remove in production)
+if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+  // Uncomment to enable auto-fill for testing
+  // document.getElementById('email').value = 'fusionagency2025@gmail.com';
+  // document.getElementById('password').value = 'TestPass123';
+}
+</script>
+</html>

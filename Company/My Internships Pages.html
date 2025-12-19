@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Internships - TraineeGo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+</style>
+<script id="tailwind-config">
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                "primary": "#ff6a00",
+                "background-light": "#F9FAFB",
+                "background-dark": "#1A202C",
+                "card-light": "#ffffff",
+                "card-dark": "#23170f",
+                "text-primary-light": "#1A202C",
+                "text-primary-dark": "#f8f7f5",
+                "text-secondary-light": "#6B7280",
+                "text-secondary-dark": "#A0AEC0",
+                "border-light": "#E5E7EB",
+                "border-dark": "#4A5568",
+            },
+            fontFamily: {
+                "display": ["Inter", "sans-serif"],
+                "heading": ["Poppins", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+            boxShadow: {
+                'soft': '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)',
+            }
+        },
+    },
+}
+</script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-screen w-72 flex-shrink-0 bg-card-light dark:bg-card-dark border-r border-border-light dark:border-border-dark">
+<div class="flex h-full flex-col p-6">
+<!-- Logo -->
+<div class="flex items-center gap-3 mb-8">
+<div class="size-10 rounded-full bg-primary flex items-center justify-center text-white font-bold text-lg">T</div>
+<div class="flex flex-col">
+<h1 class="text-text-primary-light dark:text-text-primary-dark text-lg font-bold font-heading leading-tight">TraineeGo</h1>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs font-normal leading-tight">Company Portal</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="Company Dashboard.html">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<p class="text-sm font-medium">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-[#FFF4ED] text-primary" href="My Internships Pages.html">
+<span class="material-symbols-outlined text-xl">work</span>
+<p class="text-sm font-semibold">Internships</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="Applications Management.html">
+<span class="material-symbols-outlined text-xl">group</span>
+<p class="text-sm font-medium">Applicants</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="Company Profile Page.html">
+<span class="material-symbols-outlined text-xl">business</span>
+<p class="text-sm font-medium">Profile</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<p class="text-sm font-medium">Settings</p>
+</a>
+</nav>
+<!-- Logout at Bottom -->
+<div class="pt-4 border-t border-border-light dark:border-border-dark">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="Company Login.html">
+<span class="material-symbols-outlined text-xl">logout</span>
+<p class="text-sm font-medium">Log Out</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-72 p-10 overflow-y-auto">
+<div class="mx-auto max-w-7xl">
+<!-- Page Heading -->
+<div class="flex flex-wrap items-start justify-between gap-4 mb-8">
+<div class="flex flex-col gap-1">
+<p class="text-[32px] font-bold font-heading text-text-primary-light dark:text-text-primary-dark">My Internship Listings</p>
+<p class="text-base font-normal text-text-secondary-light dark:text-text-secondary-dark">Manage and track all your active internship postings.</p>
+</div>
+<button onclick="window.location.href='Create Internship.html'" class="flex items-center justify-center gap-2 rounded-lg h-12 px-6 bg-primary text-white text-sm font-bold shadow-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-base">add</span>
+<span>Create Internship</span>
+</button>
+</div>
+<!-- Internship Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+</div>
+</div>
+</main>
+</div>
+<!-- Include API Configuration -->
+<script src="../public/js/api-config.js"></script>
+<script>
+// My Internships - Display company's posted internships
+window.addEventListener('DOMContentLoaded', async () => {
+  // Check authentication
+  if (!requireAuth()) return;
+  if (!requireRole('company')) return;
+  
+  try {
+    // Load company's internships
+    const response = await api.getMyInternships();
+    const internships = response.data || response.internships || [];
+    
+    console.log('My internships:', internships);
+    
+    if (internships.length > 0) {
+      renderInternships(internships);
+    } else {
+      showEmptyState();
+    }
+    
+  } catch (error) {
+    console.error('Failed to load internships:', error);
+    alert('Failed to load internships: ' + handleAPIError(error));
+  }
+});
+
+function renderInternships(internships) {
+  const grid = document.querySelector('.grid.grid-cols-1');
+  
+  grid.innerHTML = internships.map(internship => {
+    const isActive = internship.is_active;
+    const statusBadge = isActive 
+      ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300">Active</span>'
+      : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300">Closed</span>';
+    
+    const timeAgo = getTimeAgo(internship.created_at);
+    const location = internship.location || 'Not specified';
+    const duration = internship.duration_months ? `${internship.duration_months} Months` : 'Flexible';
+    const applicantCount = internship.applicant_count || 0;
+    const opacity = isActive ? '' : 'opacity-75';
+    
+    return `
+      <div class="flex flex-col bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark rounded-lg p-6 shadow-soft hover:shadow-md transition-shadow ${opacity}">
+        <div class="flex items-start justify-between mb-4">
+          ${statusBadge}
+          <button class="text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light">
+            <span class="material-symbols-outlined">more_vert</span>
+          </button>
+        </div>
+        <h3 class="text-lg font-bold font-heading text-text-primary-light dark:text-text-primary-dark mb-2">
+          ${escapeHtml(internship.title)}
+        </h3>
+        <p class="text-sm text-text-secondary-light dark:text-text-secondary-dark mb-4">
+          ${isActive ? `Posted ${timeAgo}` : `Closed ${timeAgo}`}
+        </p>
+        <div class="flex items-center gap-4 text-sm text-text-secondary-light dark:text-text-secondary-dark mb-6">
+          <div class="flex items-center gap-1">
+            <span class="material-symbols-outlined text-base">location_on</span>
+            <span>${escapeHtml(location)}</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="material-symbols-outlined text-base">schedule</span>
+            <span>${duration}</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-4 border-t border-border-light dark:border-border-dark">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined ${isActive ? 'text-primary' : 'text-text-secondary-light'}">person</span>
+            <span class="text-sm font-semibold text-text-primary-light dark:text-text-primary-dark">${applicantCount} applicants</span>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="viewApplications('${internship.id}')" class="p-2 rounded-lg text-text-secondary-light hover:bg-background-light dark:hover:bg-background-dark" title="View Applications">
+              <span class="material-symbols-outlined">visibility</span>
+            </button>
+            <button onclick="editInternship('${internship.id}')" class="p-2 rounded-lg text-text-secondary-light hover:bg-background-light dark:hover:bg-background-dark" title="Edit">
+              <span class="material-symbols-outlined">edit</span>
+            </button>
+            ${isActive ? `
+              <button onclick="archiveInternship('${internship.id}')" class="p-2 rounded-lg text-text-secondary-light hover:text-red-500 dark:hover:text-red-400" title="Archive">
+                <span class="material-symbols-outlined">archive</span>
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function showEmptyState() {
+  const grid = document.querySelector('.grid.grid-cols-1');
+  grid.innerHTML = `
+    <div class="col-span-full flex flex-col items-center justify-center py-16 text-center">
+      <div class="size-20 rounded-full bg-background-light dark:bg-background-dark flex items-center justify-center mb-4">
+        <span class="material-symbols-outlined text-4xl text-text-secondary-light dark:text-text-secondary-dark">work_outline</span>
+      </div>
+      <h3 class="text-xl font-bold text-text-primary-light dark:text-text-primary-dark mb-2">No Internships Posted Yet</h3>
+      <p class="text-text-secondary-light dark:text-text-secondary-dark mb-6 max-w-md">
+        Start attracting talented students by posting your first internship opportunity.
+      </p>
+      <button onclick="window.location.href='Create Internship.html'" class="flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-lg font-semibold hover:opacity-90 transition-opacity">
+        <span class="material-symbols-outlined">add</span>
+        <span>Create Your First Internship</span>
+      </button>
+    </div>
+  `;
+}
+
+function viewApplications(internshipId) {
+  localStorage.setItem('selectedInternshipId', internshipId);
+  window.location.href = 'Applications Management.html';
+}
+
+function editInternship(internshipId) {
+  window.location.href = `Edit Internship.html?id=${internshipId}`;
+}
+
+async function archiveInternship(internshipId) {
+  // Show confirmation modal instead of simple confirm()
+  showConfirmModal(
+    'Close Applications',
+    'Are you sure you want to close applications for this internship? This will stop accepting new applicants and hide the internship from students.',
+    'Close Applications',
+    'Cancel',
+    async () => {
+      try {
+        await api.updateInternship(internshipId, { is_active: false });
+        showSuccessToast('Internship closed successfully');
+        setTimeout(() => location.reload(), 1500);
+      } catch (error) {
+        console.error('Failed to close internship:', error);
+        showErrorToast('Failed to close internship: ' + handleAPIError(error));
+      }
+    }
+  );
+}
+
+// Confirmation modal function
+function showConfirmModal(title, message, confirmText, cancelText, onConfirm) {
+  const modal = document.createElement('div');
+  modal.id = 'confirmModal';
+  modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm';
+  modal.innerHTML = `
+    <div class="bg-white dark:bg-card-dark rounded-xl shadow-2xl p-6 max-w-md mx-4 transform transition-all">
+      <div class="flex items-start gap-4 mb-6">
+        <div class="flex-shrink-0 w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-orange-600 dark:text-orange-400 text-2xl">warning</span>
+        </div>
+        <div class="flex-1">
+          <h3 class="text-lg font-bold font-heading text-text-primary-light dark:text-text-primary-dark mb-2">${title}</h3>
+          <p class="text-text-secondary-light dark:text-text-secondary-dark text-sm">${message}</p>
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <button id="cancelBtn" class="flex-1 h-11 px-4 rounded-lg border-2 border-border-light dark:border-border-dark text-text-primary-light dark:text-text-primary-dark font-semibold hover:bg-background-light dark:hover:bg-background-dark transition-colors">
+          ${cancelText}
+        </button>
+        <button id="confirmBtn" class="flex-1 h-11 px-4 rounded-lg bg-red-600 text-white font-semibold hover:bg-red-700 transition-colors">
+          ${confirmText}
+        </button>
+      </div>
+    </div>
+  `;
+  
+  document.body.appendChild(modal);
+  
+  // Cancel button
+  modal.querySelector('#cancelBtn').addEventListener('click', () => {
+    modal.remove();
+  });
+  
+  // Confirm button
+  modal.querySelector('#confirmBtn').addEventListener('click', () => {
+    modal.remove();
+    if (onConfirm) onConfirm();
+  });
+  
+  // Close on backdrop click
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.remove();
+    }
+  });
+  
+  // Close on Escape key
+  const escapeHandler = (e) => {
+    if (e.key === 'Escape') {
+      modal.remove();
+      document.removeEventListener('keydown', escapeHandler);
+    }
+  };
+  document.addEventListener('keydown', escapeHandler);
+}
+
+// Toast notification helpers
+function showSuccessToast(message) {
+  showToast(message, 'success');
+}
+
+function showErrorToast(message) {
+  showToast(message, 'error');
+}
+
+function showToast(message, type = 'success') {
+  const toast = document.createElement('div');
+  toast.className = `fixed top-4 right-4 z-[60] flex items-center gap-3 px-4 py-3 rounded-lg shadow-lg ${
+    type === 'success' ? 'bg-green-600 text-white' : 'bg-red-600 text-white'
+  } animate-slide-in`;
+  
+  const icon = type === 'success' ? 'check_circle' : 'error';
+  toast.innerHTML = `
+    <span class="material-symbols-outlined">${icon}</span>
+    <span class="font-medium">${message}</span>
+  `;
+  
+  document.body.appendChild(toast);
+  
+  setTimeout(() => {
+    toast.style.animation = 'slide-out 0.3s ease-out forwards';
+    setTimeout(() => toast.remove(), 300);
+  }, 3000);
+}
+
+function getTimeAgo(dateString) {
+  const date = new Date(dateString);
+  const now = new Date();
+  const seconds = Math.floor((now - date) / 1000);
+  
+  if (seconds < 60) return 'just now';
+  if (seconds < 3600) return `${Math.floor(seconds / 60)} minutes ago`;
+  if (seconds < 86400) return `${Math.floor(seconds / 3600)} hours ago`;
+  if (seconds < 604800) return `${Math.floor(seconds / 86400)} days ago`;
+  if (seconds < 2592000) return `${Math.floor(seconds / 604800)} weeks ago`;
+  return date.toLocaleDateString();
+}
+
+function escapeHtml(text) {
+  if (!text) return '';
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// Logout handler
+document.querySelector('a[href="Company Login.html"]').addEventListener('click', async (e) => {
+  e.preventDefault();
+  try {
+    await api.logout();
+    window.location.href = 'Company Login.html';
+  } catch (error) {
+    localStorage.removeItem('token');
+    window.location.href = 'Company Login.html';
+  }
+});
+</script>
+</html>
+``` 

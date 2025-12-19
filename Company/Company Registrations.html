@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TraineeGo - Company Registration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#ff6a00",
+            "background-light": "#f8f7f5",
+            "background-dark": "#23170f",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "1rem",
+            "xl": "1.5rem",
+            "full": "9999px"
+          },
+          boxShadow: {
+            'soft': '0 4px 12px 0 rgba(0, 0, 0, 0.05)',
+          }
+        },
+      },
+    }
+
+    // Multi-step form logic
+    let formData = {
+        step1: {},
+        step2: {},
+        step3: {}
+    };
+
+    function saveStep1() {
+        formData.step1 = {
+            companyName: document.getElementById('company-name').value,
+            industry: document.getElementById('industry').value,
+            companySize: document.getElementById('company-size').value,
+            website: document.getElementById('website').value,
+            description: document.getElementById('description').value
+        };
+        localStorage.setItem('companyRegistrationData', JSON.stringify(formData));
+        window.location.href = 'Company Registration Step 2.html';
+    }
+
+    function validateStep1() {
+        const companyName = document.getElementById('company-name').value.trim();
+        const industry = document.getElementById('industry').value;
+        const companySize = document.getElementById('company-size').value;
+        const website = document.getElementById('website').value.trim();
+        const description = document.getElementById('description').value.trim();
+        
+        if (!companyName || industry === 'Select industry' || companySize === 'Select size' || !website || !description) {
+            alert('Please fill in all required fields');
+            return false;
+        }
+        
+        // Basic URL validation
+        try {
+            new URL(website);
+        } catch (e) {
+            alert('Please enter a valid website URL');
+            return false;
+        }
+        
+        return true;
+    }
+
+    window.onload = function() {
+        const saved = localStorage.getItem('companyRegistrationData');
+        if (saved) {
+            formData = JSON.parse(saved);
+            if (formData.step1) {
+                document.getElementById('company-name').value = formData.step1.companyName || '';
+                document.getElementById('industry').value = formData.step1.industry || 'Select industry';
+                document.getElementById('company-size').value = formData.step1.companySize || 'Select size';
+                document.getElementById('website').value = formData.step1.website || '';
+                document.getElementById('description').value = formData.step1.description || '';
+            }
+        }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+    }
+  </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark antialiased">
+<div class="relative flex min-h-screen w-full flex-col items-center justify-center p-4 sm:p-6 lg:p-8">
+<!-- Top Navigation Bar -->
+<header class="absolute top-0 left-0 right-0 z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<div class="flex h-20 items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 text-primary">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h1 class="text-xl font-bold text-slate-800 dark:text-slate-200">TraineeGo</h1>
+</div>
+<div class="flex items-center gap-9">
+<a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary" href="Company Login.html">Already have an account? <span class="font-bold text-primary">Sign In</span></a>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="w-full max-w-3xl pt-24 pb-12">
+<div class="rounded-xl border border-slate-200/80 bg-white/50 dark:border-slate-800/50 dark:bg-background-dark/50 p-6 shadow-soft backdrop-blur-sm sm:p-8 lg:p-12">
+<form onsubmit="event.preventDefault(); if(validateStep1()) saveStep1();" class="flex flex-col gap-8">
+<!-- Progress Bar -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<p class="text-sm font-medium text-slate-700 dark:text-slate-300">Step 1 of 3</p>
+<p class="text-sm font-semibold text-primary">Company Information</p>
+</div>
+<div class="w-full rounded-full bg-slate-200 dark:bg-slate-700">
+<div class="h-2 rounded-full bg-primary" style="width: 33%;"></div>
+</div>
+</div>
+<!-- Page Heading -->
+<div class="flex flex-col gap-2 text-center">
+<h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-[-0.033em]">Tell us about your company</h2>
+<p class="text-base font-normal text-slate-500 dark:text-slate-400">Let's start with the basics. This information will be visible to potential trainees.</p>
+</div>
+<!-- Form Fields -->
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+<!-- Company Name -->
+<div class="sm:col-span-2">
+<label class="block text-sm font-medium text-slate-800 dark:text-slate-200 pb-2" for="company-name">Company Name <span class="text-red-500">*</span></label>
+<input class="form-input block w-full rounded-lg border-slate-200 bg-background-light px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-primary focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:placeholder:text-slate-500" id="company-name" placeholder="Enter your company's official name" type="text" required/>
+</div>
+<!-- Industry -->
+<div>
+<label class="block text-sm font-medium text-slate-800 dark:text-slate-200 pb-2" for="industry">Industry <span class="text-red-500">*</span></label>
+<select class="form-select block w-full rounded-lg border-slate-200 bg-background-light px-4 py-3 text-sm text-slate-800 focus:border-primary focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200" id="industry" required>
+<option disabled="" selected="">Select industry</option>
+<option>Technology</option>
+<option>Finance</option>
+<option>Healthcare</option>
+<option>Marketing</option>
+<option>Education</option>
+<option>Retail</option>
+<option>Manufacturing</option>
+<option>Consulting</option>
+</select>
+</div>
+<!-- Company Size -->
+<div>
+<label class="block text-sm font-medium text-slate-800 dark:text-slate-200 pb-2" for="company-size">Company Size <span class="text-red-500">*</span></label>
+<select class="form-select block w-full rounded-lg border-slate-200 bg-background-light px-4 py-3 text-sm text-slate-800 focus:border-primary focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200" id="company-size" required>
+<option disabled="" selected="">Select size</option>
+<option>1-10 employees</option>
+<option>11-50 employees</option>
+<option>51-200 employees</option>
+<option>201-500 employees</option>
+<option>501+ employees</option>
+</select>
+</div>
+<!-- Website URL -->
+<div class="sm:col-span-2">
+<label class="block text-sm font-medium text-slate-800 dark:text-slate-200 pb-2" for="website">Website URL <span class="text-red-500">*</span></label>
+<div class="relative">
+<span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500" style="font-size: 20px;">link</span>
+</span>
+<input class="form-input block w-full rounded-lg border-slate-200 bg-background-light py-3 pl-10 pr-4 text-sm text-slate-800 placeholder:text-slate-400 focus:border-primary focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:placeholder:text-slate-500" id="website" placeholder="https://www.yourcompany.com" type="url" required/>
+</div>
+</div>
+<!-- About Us / Description -->
+<div class="sm:col-span-2">
+<label class="block text-sm font-medium text-slate-800 dark:text-slate-200 pb-2" for="description">About Us <span class="text-red-500">*</span></label>
+<textarea class="form-textarea block w-full rounded-lg border-slate-200 bg-background-light px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-primary focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:placeholder:text-slate-500" id="description" placeholder="Tell us what your company does in a few sentences." rows="4" required></textarea>
+<p class="mt-2 text-xs text-slate-500 dark:text-slate-400">A brief description of your company. This will be visible on your public profile.</p>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex w-full items-center justify-between pt-4">
+<a href="Company Login.html" class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary transition-colors">Cancel</a>
+<button class="flex h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-base font-semibold text-white shadow-sm transition-all hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" type="submit">
+Continue
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</main>
+</div>
+</body></html>

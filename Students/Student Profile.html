@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TraineeGo - Student Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+        .form-input {
+            @apply w-full rounded-lg border border-[#E0E0E0] bg-white px-3 py-2 text-[#4B5563] shadow-sm transition duration-150 ease-in-out focus:border-[#FF6A00] focus:ring focus:ring-[#FF6A00]/20;
+        }
+        .form-label {
+            @apply block text-sm font-medium text-[#4B5563];
+        }
+        .form-helper {
+            @apply mt-1 text-xs text-[#9CA3AF];
+        }
+    </style>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff6a00",
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#1A202C",
+                        "card-light": "#ffffff",
+                        "card-dark": "#23170f",
+                        "text-primary-light": "#1A202C",
+                        "text-primary-dark": "#f8f7f5",
+                        "text-secondary-light": "#6B7280",
+                        "text-secondary-dark": "#A0AEC0",
+                        "border-light": "#E5E7EB",
+                        "border-dark": "#4A5568",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "heading": ["Poppins", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+                    boxShadow: {
+                        'soft': '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)',
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-screen w-72 flex-shrink-0 bg-card-light dark:bg-card-dark border-r border-border-light dark:border-border-dark">
+<div class="flex h-full flex-col p-6">
+<!-- Logo -->
+<div class="flex items-center gap-3 mb-8">
+<div class="size-10 rounded-full bg-primary flex items-center justify-center text-white font-bold text-lg">T</div>
+<div class="flex flex-col">
+<h1 class="text-text-primary-light dark:text-text-primary-dark text-lg font-bold font-heading leading-tight">TraineeGo</h1>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs font-normal leading-tight">Student Portal</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="Student Dashboard.html">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<p class="text-sm font-medium">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="My Applications Page.html">
+<span class="material-symbols-outlined text-xl">description</span>
+<p class="text-sm font-medium">My Applications</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="Browes Internships.html">
+<span class="material-symbols-outlined text-xl">search</span>
+<p class="text-sm font-medium">Find Internships</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-[#FFF4ED] text-primary" href="Student Profile.html">
+<span class="material-symbols-outlined text-xl">person</span>
+<p class="text-sm font-semibold">Profile</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<p class="text-sm font-medium">Settings</p>
+</a>
+</nav>
+<!-- Logout at Bottom -->
+<div class="pt-4 border-t border-border-light dark:border-border-dark">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-150" href="Student Login.html">
+<span class="material-symbols-outlined text-xl">logout</span>
+<p class="text-sm font-medium">Log Out</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-72 p-10 overflow-y-auto">
+<div class="mx-auto max-w-4xl">
+<div class="flex flex-wrap gap-2 mb-6">
+<a class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium hover:text-primary" href="Student Dashboard.html">Home</a>
+<span class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium">/</span>
+<span class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium">Profile</span>
+</div>
+<!-- Profile Header Card -->
+<div class="mb-8">
+<div class="flex flex-col sm:flex-row items-stretch justify-between gap-6 rounded-lg bg-background-light p-6 shadow-soft dark:bg-background-dark dark:border dark:border-gray-700">
+<div class="flex flex-[2_2_0px] flex-col gap-4">
+<div class="flex items-center gap-4">
+<div class="w-24 h-24 bg-gray-200 dark:bg-gray-700 rounded-full flex items-center justify-center text-3xl font-bold text-gray-400" id="profile-picture">
+  ?
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-[#1F2937] text-2xl font-bold leading-tight dark:text-white">Loading...</p>
+<p class="text-[#4B5563] text-base font-normal leading-normal dark:text-gray-300">Student</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 pt-2">
+<div class="flex gap-6 justify-between">
+<p class="text-[#1F2937] text-sm font-medium leading-normal dark:text-white">Profile Completion</p>
+<p class="text-[#1F2937] text-sm font-bold leading-normal dark:text-white">75%</p>
+</div>
+<div class="rounded-full bg-gray-200 dark:bg-gray-700">
+<div class="h-2 rounded-full bg-primary" style="width: 75%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Personal Information Section -->
+<div class="rounded-lg bg-card-light dark:bg-card-dark p-6 shadow-soft mb-8 border border-border-light dark:border-border-dark">
+<div class="flex justify-between items-center border-b border-[#E0E0E0] pb-4 mb-6 dark:border-gray-700">
+<h2 class="text-[#1F2937] text-lg font-bold leading-tight tracking-[-0.015em] flex items-center gap-2 dark:text-white"><span class="material-symbols-outlined text-primary">person</span> Personal Information</h2>
+<button class="flex items-center justify-center gap-1.5 rounded h-8 px-3 text-sm font-medium text-[#4B5563] hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined" style="font-size: 18px;">edit</span>Edit
+                            </button>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+<div>
+<label class="form-label" for="first-name">First Name</label>
+<input class="form-input" id="first-name" placeholder="e.g., Alex" type="text" value=""/>
+</div>
+<div>
+<label class="form-label" for="last-name">Last Name</label>
+<input class="form-input" id="last-name" placeholder="e.g., Doe" type="text" value=""/>
+</div>
+<div class="md:col-span-2">
+<label class="form-label" for="email">Email Address</label>
+<input class="form-input" id="email" placeholder="you@example.com" type="email" value="" disabled/>
+</div>
+<div>
+<label class="form-label" for="phone">Phone Number</label>
+<input class="form-input" id="phone" placeholder="+1 234 567 890" type="tel" value=""/>
+</div>
+<div>
+<label class="form-label" for="location">Location</label>
+<input class="form-input" id="location" placeholder="City, Country" type="text" value=""/>
+</div>
+<div class="md:col-span-2">
+<label class="form-label" for="linkedin">LinkedIn Profile</label>
+<input class="form-input" id="linkedin" placeholder="https://linkedin.com/in/yourprofile" type="url" value=""/>
+</div>
+<div class="md:col-span-2">
+<label class="form-label" for="github">GitHub Profile</label>
+<input class="form-input" id="github" placeholder="https://github.com/yourusername" type="url" value=""/>
+</div>
+<div class="md:col-span-2 flex justify-end gap-3 mt-4">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-gray-100 text-[#4B5563] text-sm font-medium leading-normal dark:bg-gray-700 dark:text-gray-300" type="button">Cancel</button>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal" type="submit">Save Changes</button>
+</div>
+</form>
+</div>
+<!-- Academic Information Section -->
+<div class="rounded-lg bg-card-light dark:bg-card-dark p-6 shadow-soft mb-8 border border-border-light dark:border-border-dark">
+<div class="flex justify-between items-center border-b border-[#E0E0E0] pb-4 mb-6 dark:border-gray-700">
+<h2 class="text-[#1F2937] text-lg font-bold leading-tight tracking-[-0.015em] flex items-center gap-2 dark:text-white"><span class="material-symbols-outlined text-primary">school</span> Academic Information</h2>
+<button class="flex items-center justify-center gap-1.5 rounded h-8 px-3 text-sm font-medium text-[#4B5563] hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined" style="font-size: 18px;">edit</span>Edit
+                            </button>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+<div class="md:col-span-2">
+<label class="form-label" for="university">University / College</label>
+<input class="form-input" id="university" placeholder="e.g., Stanford University" type="text" value="Stanford University"/>
+</div>
+<div>
+<label class="form-label" for="degree">Degree</label>
+<input class="form-input" id="degree" placeholder="e.g., Bachelor of Science" type="text" value="Bachelor of Science"/>
+</div>
+<div>
+<label class="form-label" for="field">Field of Study</label>
+<input class="form-input" id="field" placeholder="e.g., Computer Science" type="text" value="Computer Science"/>
+</div>
+<div class="md:col-span-2">
+<label class="form-label" for="graduation-date">Graduation Date</label>
+<input class="form-input" id="graduation-date" type="month" value="2025-06"/>
+<p class="form-helper">Expected or actual graduation date.</p>
+</div>
+<div class="md:col-span-2 flex justify-end gap-3 mt-4">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-gray-100 text-[#4B5563] text-sm font-medium leading-normal dark:bg-gray-700 dark:text-gray-300" type="button">Cancel</button>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal" type="submit">Save Changes</button>
+</div>
+</form>
+</div>
+<!-- Skills Section -->
+<div class="rounded-lg bg-card-light dark:bg-card-dark p-6 shadow-soft mb-8 border border-border-light dark:border-border-dark">
+<div class="flex justify-between items-center border-b border-[#E0E0E0] pb-4 mb-6 dark:border-gray-700">
+<h2 class="text-[#1F2937] text-lg font-bold leading-tight tracking-[-0.015em] flex items-center gap-2 dark:text-white"><span class="material-symbols-outlined text-primary">psychology</span> Skills</h2>
+</div>
+<div class="flex flex-col gap-4">
+<label class="form-label" for="skills-input">Add a skill</label>
+<div class="flex gap-2">
+<input class="form-input flex-grow" id="skills-input" placeholder="e.g., JavaScript" type="text"/>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary/20 text-primary text-sm font-bold leading-normal" type="button">Add Skill</button>
+</div>
+<div class="flex flex-wrap gap-2 pt-2">
+</div>
+</div>
+</div>
+<!-- CV / Resume Section -->
+<div class="rounded-lg bg-card-light dark:bg-card-dark p-6 shadow-soft border border-border-light dark:border-border-dark">
+<div class="flex justify-between items-center border-b border-[#E0E0E0] pb-4 mb-6 dark:border-gray-700">
+<h2 class="text-[#1F2937] text-lg font-bold leading-tight tracking-[-0.015em] flex items-center gap-2 dark:text-white"><span class="material-symbols-outlined text-primary">description</span> CV / Resume</h2>
+</div>
+<div class="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 p-8 text-center dark:border-gray-600">
+<span class="material-symbols-outlined text-5xl text-gray-400">upload_file</span>
+<p class="mt-2 text-[#4B5563] dark:text-gray-300">Drag &amp; drop your CV here, or</p>
+<label class="mt-2 cursor-pointer font-medium text-primary hover:text-primary/80" for="cv-upload">
+                                browse files
+                               <input class="sr-only" id="cv-upload" name="cv-upload" type="file"/>
+</label>
+<p class="mt-1 text-xs text-[#9CA3AF]">PDF, DOC, DOCX (Max 5MB)</p>
+</div>
+<div class="mt-4 flex items-center justify-between rounded-lg border border-[#E0E0E0] bg-gray-50 p-3 dark:border-gray-700 dark:bg-gray-800">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">picture_as_pdf</span>
+<span class="text-sm font-medium text-[#1F2937] dark:text-white">Alex_Doe_Resume_2024.pdf</span>
+</div>
+<button class="text-[#9CA3AF] hover:text-red-500"><span class="material-symbols-outlined">delete</span></button>
+</div>
+<div class="flex justify-end mt-6">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal gap-2" type="button">
+<span class="material-symbols-outlined" style="font-size: 18px;">upload</span>Upload CV
+                            </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body>
+
+<!-- Include API Configuration -->
+<script src="../public/js/api-config.js"></script>
+<script>
+// Student Profile - Full backend integration
+let currentProfile = null;
+let isEditingPersonal = false;
+let isEditingAcademic = false;
+
+window.addEventListener('DOMContentLoaded', async () => {
+  // Check authentication (now synchronous)
+  if (!requireAuth()) return;
+  if (!requireRole('student')) return;
+  
+  showLoadingOverlay();
+  
+  try {
+    await loadStudentProfile();
+    await loadSkills();
+    setupEventListeners();
+  } catch (error) {
+    console.error('Failed to load profile:', error);
+    showToast('Failed to load profile: ' + handleAPIError(error), 'error');
+  } finally {
+    hideLoadingOverlay();
+  }
+});
+
+async function loadStudentProfile() {
+  const response = await api.getStudentProfile();
+  currentProfile = response.data || response;
+  
+  console.log('Student profile loaded:', currentProfile);
+  
+  // Get user data for email
+  const user = api.getUser();
+  
+  // Update profile header
+  const fullName = `${currentProfile.first_name || ''} ${currentProfile.last_name || ''}`.trim() || 'Student';
+  document.querySelector('.text-2xl.font-bold').textContent = fullName;
+  
+  const headline = `${currentProfile.major || 'Student'} | ${currentProfile.university || 'Aspiring Professional'}`;
+  document.querySelector('.text-base.font-normal.leading-normal').textContent = headline;
+  
+  // Update profile completion
+  const completion = currentProfile.profile_completion || 0;
+  document.querySelector('.text-sm.font-bold.leading-normal').textContent = `${completion}%`;
+  document.querySelector('.h-2.rounded-full.bg-primary').style.width = `${completion}%`;
+  
+  // Populate personal information
+  document.getElementById('first-name').value = currentProfile.first_name || '';
+  document.getElementById('last-name').value = currentProfile.last_name || '';
+  document.getElementById('email').value = user?.email || '';
+  document.getElementById('phone').value = currentProfile.phone || '';
+  
+  // Location
+  const location = currentProfile.city && currentProfile.country 
+    ? `${currentProfile.city}, ${currentProfile.country}` 
+    : currentProfile.city || currentProfile.country || '';
+  document.getElementById('location').value = location;
+  
+  document.getElementById('linkedin').value = currentProfile.linkedin_url || '';
+  document.getElementById('github').value = currentProfile.github_url || '';
+  
+  // Populate academic information
+  document.getElementById('university').value = currentProfile.university || '';
+  document.getElementById('degree').value = currentProfile.degree || 'Bachelor of Science';
+  document.getElementById('field').value = currentProfile.major || '';
+  
+  if (currentProfile.graduation_year) {
+    document.getElementById('graduation-date').value = `${currentProfile.graduation_year}-06`;
+  }
+  
+  // Load resume if exists
+  if (currentProfile.resume_url) {
+    displayResume(currentProfile.resume_filename || 'Resume.pdf', currentProfile.resume_url);
+  } else {
+    // Hide the fake resume display if no real resume exists
+    const fakeResumeDisplay = document.querySelector('.mt-4.flex.items-center.justify-between');
+    if (fakeResumeDisplay) {
+      fakeResumeDisplay.style.display = 'none';
+    }
+  }
+  
+  // Disable all inputs initially
+  setPersonalInputsDisabled(true);
+  setAcademicInputsDisabled(true);
+  hideActionButtons('personal');
+  hideActionButtons('academic');
+}
+
+async function loadSkills() {
+  try {
+    // The endpoint exists but might return data differently
+    const response = await api.get('/students/me/skills');
+    const skills = response.data || response || [];
+    
+    renderSkills(skills);
+  } catch (error) {
+    console.error('Failed to load skills:', error);
+    renderSkills([]);
+  }
+}
+
+function renderSkills(skills) {
+  const container = document.querySelector('.flex.flex-wrap.gap-2.pt-2');
+  
+  container.innerHTML = skills.map(skill => `
+    <span class="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
+      ${escapeHtml(skill.skill_name)}
+      <button onclick="deleteSkill('${skill.id}')" class="text-primary/70 hover:text-primary">
+        <span class="material-symbols-outlined" style="font-size: 16px;">close</span>
+      </button>
+    </span>
+  `).join('');
+}
+
+function setupEventListeners() {
+  // Personal info edit button - find by section
+  const personalSection = document.querySelectorAll('.rounded-lg.bg-card-light')[0];
+  const personalEditBtn = personalSection?.querySelector('button');
+  if (personalEditBtn) {
+    personalEditBtn.addEventListener('click', () => togglePersonalEdit());
+  }
+  
+  // Academic info edit button - find by section
+  const academicSection = document.querySelectorAll('.rounded-lg.bg-card-light')[1];
+  const academicEditBtn = academicSection?.querySelector('button');
+  if (academicEditBtn) {
+    academicEditBtn.addEventListener('click', () => toggleAcademicEdit());
+  }
+  
+  // Personal info form
+  const personalForm = document.querySelectorAll('form')[0];
+  if (personalForm) {
+    personalForm.addEventListener('submit', handlePersonalSubmit);
+    
+    // Personal cancel button
+    const personalCancelBtn = personalForm.querySelector('button[type="button"]');
+    if (personalCancelBtn) {
+      personalCancelBtn.addEventListener('click', () => {
+        togglePersonalEdit();
+        loadStudentProfile(); // Reload to reset fields
+      });
+    }
+  }
+  
+  // Academic info form
+  const academicForm = document.querySelectorAll('form')[1];
+  if (academicForm) {
+    academicForm.addEventListener('submit', handleAcademicSubmit);
+    
+    // Academic cancel button
+    const academicCancelBtn = academicForm.querySelector('button[type="button"]');
+    if (academicCancelBtn) {
+      academicCancelBtn.addEventListener('click', () => {
+        toggleAcademicEdit();
+        loadStudentProfile(); // Reload to reset fields
+      });
+    }
+  }
+  
+  // Skills - Add skill button
+  const addSkillBtn = document.querySelector('.bg-primary\\/20');
+  if (addSkillBtn) {
+    addSkillBtn.addEventListener('click', handleAddSkill);
+  }
+  
+  // Skills input - Enter key
+  const skillsInput = document.getElementById('skills-input');
+  if (skillsInput) {
+    skillsInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleAddSkill();
+      }
+    });
+  }
+  
+  // Resume upload
+  setupResumeUpload();
+}
+
+function togglePersonalEdit() {
+  isEditingPersonal = !isEditingPersonal;
+  setPersonalInputsDisabled(!isEditingPersonal);
+  
+  if (isEditingPersonal) {
+    showActionButtons('personal');
+    document.querySelectorAll('button')[0].style.display = 'none';
+  } else {
+    hideActionButtons('personal');
+    document.querySelectorAll('button')[0].style.display = 'flex';
+  }
+}
+
+function toggleAcademicEdit() {
+  isEditingAcademic = !isEditingAcademic;
+  setAcademicInputsDisabled(!isEditingAcademic);
+  
+  if (isEditingAcademic) {
+    showActionButtons('academic');
+    document.querySelectorAll('button')[1].style.display = 'none';
+  } else {
+    hideActionButtons('academic');
+    document.querySelectorAll('button')[1].style.display = 'flex';
+  }
+}
+
+function setPersonalInputsDisabled(disabled) {
+  document.getElementById('first-name').disabled = disabled;
+  document.getElementById('last-name').disabled = disabled;
+  document.getElementById('phone').disabled = disabled;
+  document.getElementById('location').disabled = disabled;
+  document.getElementById('linkedin').disabled = disabled;
+  document.getElementById('github').disabled = disabled;
+}
+
+function setAcademicInputsDisabled(disabled) {
+  document.getElementById('university').disabled = disabled;
+  document.getElementById('degree').disabled = disabled;
+  document.getElementById('field').disabled = disabled;
+  document.getElementById('graduation-date').disabled = disabled;
+}
+
+function showActionButtons(section) {
+  const form = section === 'personal' ? document.querySelectorAll('form')[0] : document.querySelectorAll('form')[1];
+  form.querySelector('.md\\:col-span-2.flex').style.display = 'flex';
+}
+
+function hideActionButtons(section) {
+  const form = section === 'personal' ? document.querySelectorAll('form')[0] : document.querySelectorAll('form')[1];
+  form.querySelector('.md\\:col-span-2.flex').style.display = 'none';
+}
+
+async function handlePersonalSubmit(e) {
+  e.preventDefault();
+  
+  const location = document.getElementById('location').value.trim();
+  let city = null, country = null;
+  
+  if (location.includes(',')) {
+    [city, country] = location.split(',').map(s => s.trim());
+  } else if (location) {
+    city = location;
+  }
+  
+  const updates = {
+    first_name: document.getElementById('first-name').value.trim(),
+    last_name: document.getElementById('last-name').value.trim(),
+    phone: document.getElementById('phone').value.trim() || null,
+    city: city,
+    country: country,
+    linkedin_url: document.getElementById('linkedin').value.trim() || null,
+    github_url: document.getElementById('github').value.trim() || null
+  };
+  
+  try {
+    showLoadingOverlay('Saving...');
+    await api.updateStudentProfile(updates);
+    showToast('Personal information updated successfully!', 'success');
+    await loadStudentProfile();
+    togglePersonalEdit();
+  } catch (error) {
+    console.error('Failed to update profile:', error);
+    showToast('Failed to update profile: ' + handleAPIError(error), 'error');
+  } finally {
+    hideLoadingOverlay();
+  }
+}
+
+async function handleAcademicSubmit(e) {
+  e.preventDefault();
+  
+  const graduationDate = document.getElementById('graduation-date').value;
+  const graduationYear = graduationDate ? parseInt(graduationDate.split('-')[0]) : null;
+  
+  const updates = {
+    university: document.getElementById('university').value.trim(),
+    degree: document.getElementById('degree').value.trim() || null,
+    major: document.getElementById('field').value.trim(),
+    graduation_year: graduationYear
+  };
+  
+  try {
+    showLoadingOverlay('Saving...');
+    await api.updateStudentProfile(updates);
+    showToast('Academic information updated successfully!', 'success');
+    await loadStudentProfile();
+    toggleAcademicEdit();
+  } catch (error) {
+    console.error('Failed to update academic info:', error);
+    showToast('Failed to update academic info: ' + handleAPIError(error), 'error');
+  } finally {
+    hideLoadingOverlay();
+  }
+}
+
+async function handleAddSkill() {
+  const input = document.getElementById('skills-input');
+  const skillName = input.value.trim();
+  
+  if (!skillName) {
+    showToast('Please enter a skill name', 'error');
+    return;
+  }
+  
+  try {
+    // Case-insensitive duplicate check (Bug #10 fix)
+    // Get current skills from the DOM to check for duplicates before API call
+    const existingSkills = Array.from(document.querySelectorAll('.flex.flex-wrap.gap-2.pt-2 span'))
+      .map(span => span.textContent.trim().replace('close', '').trim().toLowerCase());
+    
+    if (existingSkills.includes(skillName.toLowerCase())) {
+      showToast('This skill has already been added', 'error');
+      // Visual feedback
+      input.classList.add('border-red-500');
+      setTimeout(() => input.classList.remove('border-red-500'), 1000);
+      return;
+    }
+    
+    await api.addStudentSkill(skillName);
+    input.value = '';
+    await loadSkills();
+    await loadStudentProfile(); // Refresh to update completion
+    showToast('Skill added successfully!', 'success');
+  } catch (error) {
+    console.error('Failed to add skill:', error);
+    const errorMsg = handleAPIError(error);
+    
+    // Check if it's a duplicate error from backend
+    if (errorMsg.toLowerCase().includes('duplicate') || errorMsg.toLowerCase().includes('already exists')) {
+      showToast('This skill has already been added', 'error');
+    } else {
+      showToast('Failed to add skill: ' + errorMsg, 'error');
+    }
+  }
+}
+
+async function deleteSkill(skillId) {
+  if (!confirm('Remove this skill?')) return;
+  
+  try {
+    await api.deleteStudentSkill(skillId);
+    await loadSkills();
+    await loadStudentProfile(); // Refresh to update completion
+    showToast('Skill removed successfully!', 'success');
+  } catch (error) {
+    console.error('Failed to delete skill:', error);
+    showToast('Failed to delete skill: ' + handleAPIError(error), 'error');
+  }
+}
+
+function setupResumeUpload() {
+  const fileInput = document.getElementById('cv-upload');
+  if (!fileInput) {
+    console.warn('Resume upload input not found');
+    return;
+  }
+  
+  // Get the CV section container
+  const cvSection = document.querySelectorAll('.rounded-lg.bg-card-light')[3]; // Fourth card is CV section
+  if (!cvSection) {
+    console.warn('CV section not found');
+    return;
+  }
+  
+  // Get the drop zone
+  const dropZone = cvSection.querySelector('.border-dashed');
+  if (!dropZone) {
+    console.warn('Drop zone not found');
+    return;
+  }
+  
+  // Get the upload button (the one at the bottom with "Upload CV" text)
+  const uploadBtn = cvSection.querySelectorAll('button')[1]; // Second button in CV section
+  if (!uploadBtn) {
+    console.warn('Upload button not found');
+    return;
+  }
+  
+  console.log('✅ Resume upload setup complete');
+  
+  // Drag and drop events
+  dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    dropZone.classList.add('border-primary', 'bg-primary/5');
+  });
+  
+  dropZone.addEventListener('dragleave', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    dropZone.classList.remove('border-primary', 'bg-primary/5');
+  });
+  
+  dropZone.addEventListener('drop', async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    dropZone.classList.remove('border-primary', 'bg-primary/5');
+    
+    const file = e.dataTransfer.files[0];
+    if (file) {
+      console.log('File dropped:', file.name);
+      await handleResumeUpload(file);
+    }
+  });
+  
+  // File input change
+  fileInput.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      console.log('File selected:', file.name);
+      await handleResumeUpload(file);
+    }
+  });
+  
+  // Upload button click - triggers file input
+  uploadBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    console.log('Upload button clicked');
+    fileInput.click();
+  });
+  
+  // Also make the label clickable (it already has the for attribute)
+  const label = dropZone.querySelector('label');
+  if (label) {
+    label.addEventListener('click', (e) => {
+      // The default behavior will work, but log it
+      console.log('Browse files clicked');
+    });
+  }
+}
+
+async function handleResumeUpload(file) {
+  // Validate file type
+  const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+  if (!allowedTypes.includes(file.type)) {
+    showToast('Only PDF, DOC, and DOCX files are allowed', 'error');
+    return;
+  }
+  
+  // Validate file size (5MB)
+  const maxSize = 5 * 1024 * 1024;
+  if (file.size > maxSize) {
+    showToast('File size must be less than 5MB', 'error');
+    return;
+  }
+  
+  try {
+    showLoadingOverlay('Uploading resume...');
+    const response = await api.uploadStudentResume(file);
+    const data = response.data || response;
+    
+    displayResume(data.resume_filename || file.name, data.resume_url);
+    await loadStudentProfile(); // Refresh to update completion
+    showToast('Resume uploaded successfully!', 'success');
+  } catch (error) {
+    console.error('Failed to upload resume:', error);
+    showToast('Failed to upload resume: ' + handleAPIError(error), 'error');
+  } finally {
+    hideLoadingOverlay();
+  }
+}
+
+function displayResume(filename, url) {
+  const container = document.querySelector('.mt-4.flex.items-center');
+  
+  container.innerHTML = `
+    <div class="flex items-center gap-3">
+      <span class="material-symbols-outlined text-primary">picture_as_pdf</span>
+      <a href="${url}" target="_blank" class="text-sm font-medium text-[#1F2937] dark:text-white hover:text-primary">${escapeHtml(filename)}</a>
+    </div>
+    <button onclick="deleteResume()" class="text-[#9CA3AF] hover:text-red-500">
+      <span class="material-symbols-outlined">delete</span>
+    </button>
+  `;
+}
+
+async function deleteResume() {
+  if (!confirm('Delete your resume? This cannot be undone.')) return;
+  
+  try {
+    showLoadingOverlay('Deleting...');
+    await api.deleteStudentResume();
+    
+    // Remove display
+    const container = document.querySelector('.mt-4.flex.items-center');
+    container.remove();
+    
+    await loadStudentProfile(); // Refresh to update completion
+    showToast('Resume deleted successfully!', 'success');
+  } catch (error) {
+    console.error('Failed to delete resume:', error);
+    showToast('Failed to delete resume: ' + handleAPIError(error), 'error');
+  } finally {
+    hideLoadingOverlay();
+  }
+}
+
+// Helper functions
+function escapeHtml(text) {
+  if (!text) return '';
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function showToast(message, type = 'success') {
+  const toast = document.createElement('div');
+  const bgColor = type === 'success' ? 'bg-green-500' : 'bg-red-500';
+  const icon = type === 'success' ? 'check_circle' : 'error';
+  
+  toast.className = `fixed top-4 right-4 px-6 py-4 rounded-lg shadow-lg ${bgColor} text-white z-50 flex items-center gap-3 max-w-md animate-fade-in`;
+  toast.innerHTML = `
+    <span class="material-symbols-outlined">${icon}</span>
+    <span>${message}</span>
+  `;
+  
+  document.body.appendChild(toast);
+  
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transition = 'opacity 0.3s';
+    setTimeout(() => {
+      if (document.body.contains(toast)) {
+        document.body.removeChild(toast);
+      }
+    }, 300);
+  }, 3000);
+}
+
+function showLoadingOverlay(message = 'Loading...') {
+  let overlay = document.getElementById('loadingOverlay');
+  
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'loadingOverlay';
+    overlay.className = 'fixed inset-0 bg-black/50 flex items-center justify-center z-50';
+    overlay.innerHTML = `
+      <div class="bg-white dark:bg-card-dark rounded-lg p-6 flex flex-col items-center gap-4">
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+        <p class="text-text-primary-light dark:text-text-primary-dark font-medium">${message}</p>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+  } else {
+    overlay.querySelector('p').textContent = message;
+    overlay.classList.remove('hidden');
+  }
+}
+
+function hideLoadingOverlay() {
+  const overlay = document.getElementById('loadingOverlay');
+  if (overlay) {
+    overlay.remove();
+  }
+}
+
+// Logout handler
+document.querySelector('a[href="Student Login.html"]').addEventListener('click', async (e) => {
+  e.preventDefault();
+  try {
+    await api.logout();
+  } catch (error) {
+    console.error('Logout error:', error);
+  }
+  localStorage.removeItem('authToken');
+  window.location.href = 'Student Login.html';
+});
+</script>
+</html>
